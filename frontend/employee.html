@@ -1,0 +1,1101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Employee Dashboard (Denim Blue) — WorkMate ColorVerse</title>
+  <meta name="description" content="Employee self-service dashboard with live leave-balance calculator, multi-step leave & expense receipt uploads, and onboarding media." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('workmate_colorverse_theme_v1');
+        document.documentElement.setAttribute('data-theme', t === 'light' ? 'light' : 'dark');
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="/assets/css/colorverse.css?v=20261216" />
+  <script src="/assets/js/jquery-3.7.1.min.js" defer></script>
+  <script src="/assets/js/app.js?v=20261216" defer></script>
+</head>
+<body class="page-shell theme-purple" data-page="employee">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div class="orb orb-purple-1" aria-hidden="true"></div>
+  <div class="orb orb-purple-2" aria-hidden="true"></div>
+
+  <div class="dashboard-shell">
+    <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+    <aside id="portal-sidebar" class="sidebar sidebar-purple" aria-label="Employee Portal Sidebar">
+      <div>
+        <div class="sidebar-header-row">
+          <div class="brand">
+            <div class="brand-badge">
+              <img src="/assets/images/workmate-office-logo.jpg" alt="WorkMate Office Logo" class="brand-logo" referrerpolicy="no-referrer" />
+            </div>
+            <div>
+              <strong class="font-display" style="font-size:18px;display:block;line-height:1.1;">WorkMate</strong>
+              <span style="font-size:11px;font-weight:700;opacity:0.9;">COLORVERSE</span>
+            </div>
+          </div>
+          <button type="button" class="sidebar-ctrl-btn js-hide-sidebar" title="Close menu" aria-label="Close menu bar">
+            <span class="material-symbols-outlined" style="font-size:18px;" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <nav class="nav-list" aria-label="Employee Sections">
+          <span class="nav-section-label">EMPLOYEE MENU BAR</span>
+          <a href="#leave-balances" class="nav-link active">
+            <span class="nav-link-main">
+              <span class="material-symbols-outlined" style="font-size:18px;" aria-hidden="true">dashboard</span>
+              <span>My Dashboard</span>
+            </span>
+          </a>
+          <a href="#emp-analytics" class="nav-link">
+            <span class="nav-link-main">
+              <span class="material-symbols-outlined" style="font-size:18px;" aria-hidden="true">donut_large</span>
+              <span>Leave &amp; Expense Charts</span>
+            </span>
+          </a>
+          <a href="#submit-requests" class="nav-link">
+            <span class="nav-link-main">
+              <span class="material-symbols-outlined" style="font-size:18px;" aria-hidden="true">event_available</span>
+              <span>Multi-Step Requests</span>
+            </span>
+          </a>
+          <a href="#status-tracking" class="nav-link">
+            <span class="nav-link-main">
+              <span class="material-symbols-outlined" style="font-size:18px;" aria-hidden="true">fact_check</span>
+              <span>Request Tracking</span>
+            </span>
+            <span id="nav-emp-req-count" class="nav-link-count">0</span>
+          </a>
+          <a href="#onboarding-media" class="nav-link">
+            <span class="nav-link-main">
+              <span class="material-symbols-outlined" style="font-size:18px;" aria-hidden="true">play_circle</span>
+              <span>Onboarding Media</span>
+            </span>
+          </a>
+          <a href="#hr-complaints" class="nav-link">
+            <span class="nav-link-main">
+              <span class="material-symbols-outlined" style="font-size:18px;" aria-hidden="true">report_problem</span>
+              <span>HR Complaints</span>
+            </span>
+            <span id="nav-emp-comp-count" class="nav-link-count">0</span>
+          </a>
+
+          <div class="portal-switch">
+            <span class="nav-section-label">SWITCH ROLE PORTAL</span>
+            <div class="portal-switch-grid">
+              <a href="employee.html" class="portal-chip active">Emp</a>
+              <a href="manager.html" class="portal-chip">Mgr</a>
+              <a href="admin.html" class="portal-chip">Admin</a>
+            </div>
+          </div>
+        </nav>
+      </div>
+
+      <footer class="profile-card">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <button type="button" class="avatar-trigger-btn js-open-avatar-modal" title="Update profile picture" aria-label="Update profile picture">
+            <span id="sidebar-emp-avatar"><span class="avatar-fallback" style="width:40px;height:40px;">WM</span></span>
+            <span class="avatar-cam-badge" aria-hidden="true">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            </span>
+          </button>
+          <div style="min-width:0;">
+            <strong id="sidebar-emp-name" style="display:block;font-size:14px;">No Employee Selected</strong>
+            <span id="sidebar-emp-role" style="font-size:12px;opacity:0.9;">Add staff in HR Admin</span>
+          </div>
+        </div>
+        <button type="button" class="profile-photo-edit-btn js-open-avatar-modal">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          <span>Edit Profile Photo</span>
+        </button>
+        <button type="button" class="profile-photo-edit-btn js-open-change-password-modal">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span>Change Password</span>
+        </button>
+        <a href="index.html" class="btn-signout">
+          <span class="material-symbols-outlined" style="font-size:16px;" aria-hidden="true">logout</span>
+          Sign Out
+        </a>
+      </footer>
+    </aside>
+
+    <div class="workspace">
+      <header class="topbar">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <button id="mobile-menu-toggle" type="button" class="btn btn-outline mobile-menu-btn" aria-expanded="false" aria-controls="portal-sidebar">
+            <span class="material-symbols-outlined js-menu-btn-icon" aria-hidden="true">menu</span>
+            <span class="js-menu-btn-label">Menu</span>
+          </button>
+          <button id="emp-header-avatar-btn" type="button" class="avatar-trigger-btn js-open-avatar-modal" title="Set or change your profile picture" aria-label="Set or change your profile picture">
+            <span id="emp-header-avatar"><span class="avatar-fallback" style="width:44px;height:44px;">WM</span></span>
+            <span class="avatar-cam-badge" aria-hidden="true">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            </span>
+          </button>
+          <div>
+            <span class="pill pill-purple">EMPLOYEE SELF-SERVICE</span>
+            <h1 id="emp-greeting" class="font-headline" style="margin:4px 0 0;font-size:24px;">Employee Self-Service</h1>
+          </div>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+          <div class="theme-switcher" role="group" aria-label="Color theme">
+            <button type="button" class="theme-switch-btn js-theme-choice" data-theme-choice="light" aria-pressed="false" title="Switch to Light theme">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+              <span>Light</span>
+            </button>
+            <button type="button" class="theme-switch-btn js-theme-choice" data-theme-choice="dark" aria-pressed="true" title="Switch to Dark theme">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+              <span>Dark</span>
+            </button>
+          </div>
+          <time class="pill tabular-nums js-today-date" style="background:var(--surface-low);border:1px solid var(--outline-variant);color:var(--on-surface-variant);"></time>
+
+          <div class="notif-wrap">
+            <button id="notif-btn" type="button" class="icon-btn" aria-label="Notifications" aria-expanded="false" aria-controls="notif-popover">
+              <span class="material-symbols-outlined" aria-hidden="true">notifications</span>
+              <span id="notif-dot" hidden class="notif-dot" style="background:var(--fuchsia-spark);"></span>
+            </button>
+            <div id="notif-popover" class="notif-popover" hidden role="region" aria-label="Notifications">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                <strong style="font-size:14px;">Updates</strong>
+                <button id="mark-read-btn" type="button" style="background:none;border:0;color:var(--primary);font-size:12px;font-weight:600;cursor:pointer;">Mark all read</button>
+              </div>
+              <div id="notif-list" style="display:flex;flex-direction:column;gap:8px;"></div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main id="main-content" class="content">
+        <section id="emp-empty-banner" hidden class="card card-purple" aria-label="Empty Employee State">
+          <h2 class="font-headline" style="margin:0 0 8px;font-size:20px;">No employee records available</h2>
+          <p style="margin:0 0 14px;font-size:14px;color:var(--on-surface-variant);">Add employee records in the HR Admin portal or register an account on the sign-in page to track leave balances and submit requests.</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <a href="admin.html" class="btn btn-purple">Open HR Admin Directory</a>
+            <a href="index.html" class="btn btn-outline">Go to Sign In</a>
+          </div>
+        </section>
+
+        <div id="emp-workspace-sections" style="display:flex;flex-direction:column;gap:32px;">
+          <!-- Leave Balances -->
+          <section id="leave-balances" aria-labelledby="balances-heading">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+              <h2 id="balances-heading" class="font-headline" style="margin:0;font-size:20px;">Your Leave Balances</h2>
+              <span style="font-size:12px;color:var(--on-surface-variant);">Annual Cycle</span>
+            </div>
+
+            <div class="grid-5" style="align-items:center;">
+              <article class="hero-circle hero-purple">
+                <span class="hero-sub" style="font-size:12px;font-weight:600;">Annual Leave</span>
+                <div class="font-display tabular-nums" style="font-size:38px;font-weight:800;line-height:1;">
+                  <span id="ann-left">0</span> <small style="font-size:16px;font-weight:600;">days</small>
+                </div>
+                <span id="ann-meta" class="tabular-nums hero-sub" style="font-size:12px;">0 used of 0 days</span>
+                <div class="progress-track progress-track-light" style="width:140px;margin-top:4px;">
+                  <div id="ann-bar" class="progress-fill" style="width:0%;background:#FFFFFF;"></div>
+                </div>
+              </article>
+
+              <article class="card card-purple" style="display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
+                <div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <span style="font-size:12px;font-weight:600;color:var(--on-surface-variant);">Sick &amp; Recovery</span>
+                    <span class="material-symbols-outlined" style="color:var(--primary);" aria-hidden="true">healing</span>
+                  </div>
+                  <div class="font-display tabular-nums" style="font-size:36px;font-weight:800;margin-top:8px;">
+                    <span id="sick-left">0</span> <small style="font-size:16px;font-weight:600;color:var(--on-surface-variant);">days</small>
+                  </div>
+                </div>
+                <div>
+                  <span id="sick-meta" class="tabular-nums" style="font-size:12px;color:var(--on-surface-variant);display:block;margin-bottom:6px;">0 used of 0 days total</span>
+                  <div class="progress-track">
+                    <div id="sick-bar" class="progress-fill" style="width:0%;background:linear-gradient(90deg,var(--primary-solid),var(--violet-glow));"></div>
+                  </div>
+                </div>
+              </article>
+
+              <article class="card card-purple" style="display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
+                <div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <span style="font-size:12px;font-weight:600;color:var(--on-surface-variant);">Wellness &amp; Recharge</span>
+                    <span class="material-symbols-outlined" style="color:var(--fuchsia-spark);" aria-hidden="true">spa</span>
+                  </div>
+                  <div class="font-display tabular-nums" style="font-size:36px;font-weight:800;margin-top:8px;">
+                    <span id="well-left">0</span> <small style="font-size:16px;font-weight:600;color:var(--on-surface-variant);">days</small>
+                  </div>
+                </div>
+                <div>
+                  <span id="well-meta" class="tabular-nums" style="font-size:12px;color:var(--on-surface-variant);display:block;margin-bottom:6px;">0 used of 0 days total</span>
+                  <div class="progress-track">
+                    <div id="well-bar" class="progress-fill" style="width:0%;background:linear-gradient(90deg,var(--violet-glow),var(--fuchsia-spark));"></div>
+                  </div>
+                </div>
+              </article>
+
+              <article class="card card-purple" style="display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
+                <div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <span style="font-size:12px;font-weight:600;color:var(--on-surface-variant);">Half-Day Leave</span>
+                    <span class="material-symbols-outlined" style="color:#38BDF8;" aria-hidden="true">wb_twilight</span>
+                  </div>
+                  <div class="font-display tabular-nums" style="font-size:36px;font-weight:800;margin-top:8px;color:#38BDF8;">
+                    <span id="half-left">12</span> <small style="font-size:16px;font-weight:600;color:var(--on-surface-variant);">left</small>
+                  </div>
+                </div>
+                <div>
+                  <span id="half-meta" class="tabular-nums" style="font-size:12px;color:var(--on-surface-variant);display:block;margin-bottom:6px;">0 used of 12 / year</span>
+                  <div class="progress-track">
+                    <div id="half-bar" class="progress-fill" style="width:100%;background:linear-gradient(90deg,#0284C7,#38BDF8);"></div>
+                  </div>
+                </div>
+              </article>
+
+              <article class="card card-purple" style="display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
+                <div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <span style="font-size:12px;font-weight:600;color:var(--on-surface-variant);">Short Leave</span>
+                    <span class="material-symbols-outlined" style="color:var(--amber-glow);" aria-hidden="true">schedule</span>
+                  </div>
+                  <div class="font-display tabular-nums" style="font-size:36px;font-weight:800;margin-top:8px;color:var(--amber-glow);">
+                    <span id="short-left">24</span> <small style="font-size:16px;font-weight:600;color:var(--on-surface-variant);">left</small>
+                  </div>
+                </div>
+                <div>
+                  <span id="short-meta" class="tabular-nums" style="font-size:12px;color:var(--on-surface-variant);display:block;margin-bottom:6px;">0 used of 24 / year</span>
+                  <div class="progress-track">
+                    <div id="short-bar" class="progress-fill" style="width:100%;background:linear-gradient(90deg,#F59E0B,#FBBF24);"></div>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- Read-Only Yearly Leave Entitlements Card & Employee Birthdays Side Card -->
+            <div class="grid-12" style="margin-top:16px;align-items:start;">
+              <aside class="policy-notice-card col-7" style="margin-top:0;" aria-label="Annual Leave Allowance Policy">
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
+                  <div style="display:flex;align-items:center;gap:10px;">
+                    <span class="material-symbols-outlined" style="color:var(--primary);font-size:22px;" aria-hidden="true">info</span>
+                    <div>
+                      <h3 class="font-headline" style="margin:0;font-size:17px;">Yearly Leave Entitlements (Per Year)</h3>
+                      <span class="policy-notice-sub">Company policy reference for employees · Information only</span>
+                    </div>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                    <span class="pill policy-readonly-pill">READ ONLY</span>
+                    <span id="policy-total-days" class="pill pill-purple tabular-nums">35d + 12 half + 24 short / yr</span>
+                  </div>
+                </div>
+
+                <div class="policy-notice-grid">
+                  <div class="policy-notice-item">
+                    <span style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--on-surface-variant);display:block;">Annual Leave</span>
+                    <strong id="policy-ann-days" class="font-display tabular-nums" style="font-size:22px;color:var(--primary);display:block;margin:4px 0 2px;">20 days / year</strong>
+                    <span style="font-size:12px;color:var(--on-surface-variant);">Vacation &amp; planned time off</span>
+                  </div>
+                  <div class="policy-notice-item is-sick">
+                    <span style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--on-surface-variant);display:block;">Sick &amp; Recovery</span>
+                    <strong id="policy-sick-days" class="font-display tabular-nums" style="font-size:22px;color:var(--secondary);display:block;margin:4px 0 2px;">10 days / year</strong>
+                    <span style="font-size:12px;color:var(--on-surface-variant);">Medical &amp; recovery allowance</span>
+                  </div>
+                  <div class="policy-notice-item is-wellness">
+                    <span style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--on-surface-variant);display:block;">Wellness &amp; Recharge</span>
+                    <strong id="policy-well-days" class="font-display tabular-nums" style="font-size:22px;color:var(--fuchsia-spark);display:block;margin:4px 0 2px;">5 days / year</strong>
+                    <span style="font-size:12px;color:var(--on-surface-variant);">Personal recharge days</span>
+                  </div>
+                  <div class="policy-notice-item is-half">
+                    <span style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--on-surface-variant);display:block;">Half-Day Leave</span>
+                    <strong id="policy-half-days" class="font-display tabular-nums" style="font-size:22px;color:#38BDF8;display:block;margin:4px 0 2px;">12 / year</strong>
+                    <span style="font-size:12px;color:var(--on-surface-variant);">Morning or Afternoon sessions</span>
+                  </div>
+                  <div class="policy-notice-item is-short">
+                    <span style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--on-surface-variant);display:block;">Short Leave</span>
+                    <strong id="policy-short-days" class="font-display tabular-nums" style="font-size:22px;color:var(--amber-glow);display:block;margin:4px 0 2px;">24 / year</strong>
+                    <span style="font-size:12px;color:var(--on-surface-variant);">Fixed 1.5-hr timed passes</span>
+                  </div>
+                </div>
+              </aside>
+
+              <aside class="birthday-card col-5" aria-label="Employee Birthdays">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                  <div>
+                    <h3 class="font-headline" style="margin:0;font-size:17px;">Employee Birthdays</h3>
+                    <span style="font-size:12px;color:var(--on-surface-variant);">Celebrate &amp; wish your teammates</span>
+                  </div>
+                  <span class="material-symbols-outlined" style="color:#FBBF24;font-size:22px;" aria-hidden="true">cake</span>
+                </div>
+
+                <div class="birthday-section is-today" aria-label="Birthday Today">
+                  <div class="birthday-section-head">
+                    <span class="birthday-section-title">Birthday Today</span>
+                    <span id="emp-bday-today-date" class="tabular-nums birthday-section-meta" style="font-size:11px;font-weight:700;"></span>
+                  </div>
+                  <div id="emp-bday-today-list" class="birthday-list"></div>
+                </div>
+
+                <div class="birthday-section is-upcoming" aria-label="Upcoming Birthdays">
+                  <div class="birthday-section-head">
+                    <span class="birthday-section-title">Upcoming / Nearby Birthdays</span>
+                    <span class="birthday-section-meta" style="font-size:11px;font-weight:600;">Next 30 days</span>
+                  </div>
+                  <div id="emp-bday-upcoming-list" class="birthday-list"></div>
+                </div>
+              </aside>
+            </div>
+          </section>
+
+          <!-- Leave & Expense Summary + Interactive SVG Charts -->
+          <section id="emp-analytics" aria-labelledby="emp-analytics-heading">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:16px;">
+              <div>
+                <h2 id="emp-analytics-heading" class="font-headline" style="margin:0;font-size:20px;">Leave &amp; Expense Summary</h2>
+                <p style="margin:2px 0 0;font-size:13px;color:var(--on-surface-variant);">See how many leaves you have received, used, and remaining, plus your expense claims in LKR.</p>
+              </div>
+              <span class="pill pill-purple">Live Dashboard Charts</span>
+            </div>
+
+            <div class="grid-12">
+              <!-- Leave Totals & SVG Donut/Bar Chart -->
+              <article class="card card-purple col-6" style="display:flex;flex-direction:column;gap:16px;">
+                <header style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+                  <div>
+                    <h3 class="font-headline" style="margin:0;font-size:18px;">My Leave Overview</h3>
+                    <span style="font-size:12px;color:var(--on-surface-variant);">Total granted vs. used &amp; pending</span>
+                  </div>
+                  <span class="material-symbols-outlined" style="color:var(--primary);" aria-hidden="true">pie_chart</span>
+                </header>
+
+                <div class="chart-kpi-grid">
+                  <div class="chart-kpi-tile">
+                    <span class="chart-kpi-label">Leaves Got</span>
+                    <span id="emp-kpi-leave-granted" class="chart-kpi-value tabular-nums">0 days</span>
+                    <span class="chart-kpi-sub">Total annual allowance</span>
+                  </div>
+                  <div class="chart-kpi-tile">
+                    <span class="chart-kpi-label">Leaves Taken</span>
+                    <span id="emp-kpi-leave-used" class="chart-kpi-value tabular-nums" style="color:var(--primary);">0 days</span>
+                    <span class="chart-kpi-sub">Approved days used</span>
+                  </div>
+                  <div class="chart-kpi-tile">
+                    <span class="chart-kpi-label">Remaining</span>
+                    <span id="emp-kpi-leave-left" class="chart-kpi-value tabular-nums" style="color:var(--success);">0 days</span>
+                    <span class="chart-kpi-sub">Available to book</span>
+                  </div>
+                  <div class="chart-kpi-tile">
+                    <span class="chart-kpi-label">Pending Leave</span>
+                    <span id="emp-kpi-leave-pending" class="chart-kpi-value tabular-nums" style="color:var(--on-warning-container);">0 req</span>
+                    <span id="emp-kpi-leave-pending-sub" class="chart-kpi-sub tabular-nums">0 days awaiting review</span>
+                  </div>
+                </div>
+
+                <div class="emp-chart-box">
+                  <div style="display:flex;align-items:center;gap:14px;">
+                    <svg viewBox="0 0 120 120" width="112" height="112" role="img" aria-label="Employee leave usage percentage chart">
+                      <circle class="svg-track-stroke" cx="60" cy="60" r="42" fill="none" stroke-width="12" />
+                      <circle id="emp-leave-donut-ring" class="svg-donut-ring" cx="60" cy="60" r="42" fill="none" stroke="#60A5FA" stroke-width="12" stroke-linecap="round" stroke-dasharray="263.89" stroke-dashoffset="263.89" transform="rotate(-90 60 60)" />
+                      <text id="emp-leave-donut-pct" class="svg-label-primary" x="60" y="57" text-anchor="middle" style="font-weight:800;font-size:19px;">0%</text>
+                      <text class="svg-label-muted" x="60" y="72" text-anchor="middle" style="font-size:9px;">USED</text>
+                    </svg>
+                    <div>
+                      <strong style="display:block;font-size:14px;">Allowance Usage</strong>
+                      <span id="emp-leave-donut-sub" class="tabular-nums" style="font-size:12px;color:var(--on-surface-variant);">0 used / 0 days</span>
+                    </div>
+                  </div>
+
+                  <svg viewBox="0 0 250 138" width="100%" height="138" role="img" aria-label="Leave usage breakdown by type">
+                    <text class="svg-label-primary" x="0" y="18" style="font-size:11px;font-weight:600;">Annual</text>
+                    <rect class="svg-track-bar" x="64" y="8" width="132" height="11" rx="5.5" />
+                    <rect id="emp-leave-bar-0" class="svg-bar-animate" x="64" y="8" width="0" height="11" rx="5.5" fill="#60A5FA" />
+                    <text id="emp-leave-lbl-0" x="202" y="18" class="tabular-nums svg-label-muted" style="font-size:10px;">0/0d</text>
+
+                    <text class="svg-label-primary" x="0" y="46" style="font-size:11px;font-weight:600;">Sick</text>
+                    <rect class="svg-track-bar" x="64" y="36" width="132" height="11" rx="5.5" />
+                    <rect id="emp-leave-bar-1" class="svg-bar-animate" x="64" y="36" width="0" height="11" rx="5.5" fill="#3B82F6" />
+                    <text id="emp-leave-lbl-1" x="202" y="46" class="tabular-nums svg-label-muted" style="font-size:10px;">0/0d</text>
+
+                    <text class="svg-label-primary" x="0" y="74" style="font-size:11px;font-weight:600;">Wellness</text>
+                    <rect class="svg-track-bar" x="64" y="64" width="132" height="11" rx="5.5" />
+                    <rect id="emp-leave-bar-2" class="svg-bar-animate" x="64" y="64" width="0" height="11" rx="5.5" fill="#5EEAD4" />
+                    <text id="emp-leave-lbl-2" x="202" y="74" class="tabular-nums svg-label-muted" style="font-size:10px;">0/0d</text>
+
+                    <text class="svg-label-primary" x="0" y="102" style="font-size:11px;font-weight:600;">Short</text>
+                    <rect class="svg-track-bar" x="64" y="92" width="132" height="11" rx="5.5" />
+                    <rect id="emp-leave-bar-3" class="svg-bar-animate" x="64" y="92" width="0" height="11" rx="5.5" fill="#F59E0B" />
+                    <text id="emp-leave-lbl-3" x="202" y="102" class="tabular-nums svg-label-muted" style="font-size:10px;">0/24</text>
+
+                    <text class="svg-label-primary" x="0" y="130" style="font-size:11px;font-weight:600;">Half-Day</text>
+                    <rect class="svg-track-bar" x="64" y="120" width="132" height="11" rx="5.5" />
+                    <rect id="emp-leave-bar-4" class="svg-bar-animate" x="64" y="120" width="0" height="11" rx="5.5" fill="#38BDF8" />
+                    <text id="emp-leave-lbl-4" x="202" y="130" class="tabular-nums svg-label-muted" style="font-size:10px;">0/12</text>
+                  </svg>
+                </div>
+              </article>
+
+              <!-- Expense Totals & Category Bar Chart (LKR) -->
+              <article class="card card-purple col-6" style="display:flex;flex-direction:column;gap:16px;">
+                <header style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+                  <div>
+                    <h3 class="font-headline" style="margin:0;font-size:18px;">My Expenses &amp; Claims (LKR)</h3>
+                    <span style="font-size:12px;color:var(--on-surface-variant);">Total claimed, approved, and pending amounts</span>
+                  </div>
+                  <span class="material-symbols-outlined" style="color:var(--secondary);" aria-hidden="true">bar_chart</span>
+                </header>
+
+                <div class="chart-kpi-grid">
+                  <div class="chart-kpi-tile">
+                    <span class="chart-kpi-label">Total Claimed</span>
+                    <span id="emp-kpi-exp-total" class="chart-kpi-value tabular-nums">Rs. 0.00</span>
+                    <span id="emp-kpi-exp-count" class="chart-kpi-sub tabular-nums">0 expense claims</span>
+                  </div>
+                  <div class="chart-kpi-tile">
+                    <span class="chart-kpi-label">Approved</span>
+                    <span id="emp-kpi-exp-approved" class="chart-kpi-value tabular-nums" style="color:var(--success);">Rs. 0.00</span>
+                    <span id="emp-kpi-exp-approved-cnt" class="chart-kpi-sub tabular-nums">0 approved</span>
+                  </div>
+                  <div class="chart-kpi-tile">
+                    <span class="chart-kpi-label">Pending (Needed)</span>
+                    <span id="emp-kpi-exp-pending" class="chart-kpi-value tabular-nums" style="color:var(--on-warning-container);">Rs. 0.00</span>
+                    <span id="emp-kpi-exp-pending-cnt" class="chart-kpi-sub tabular-nums">0 awaiting review</span>
+                  </div>
+                  <div class="chart-kpi-tile">
+                    <span class="chart-kpi-label">Rejected</span>
+                    <span id="emp-kpi-exp-rejected" class="chart-kpi-value tabular-nums" style="color:var(--error);">Rs. 0.00</span>
+                    <span id="emp-kpi-exp-rejected-cnt" class="chart-kpi-sub tabular-nums">0 rejected</span>
+                  </div>
+                </div>
+
+                <div class="emp-chart-box">
+                  <div style="display:flex;align-items:center;gap:14px;">
+                    <svg viewBox="0 0 120 120" width="112" height="112" role="img" aria-label="Employee approved expense share chart">
+                      <circle class="svg-track-stroke" cx="60" cy="60" r="42" fill="none" stroke-width="12" />
+                      <circle id="emp-exp-donut-ring" class="svg-donut-ring" cx="60" cy="60" r="42" fill="none" stroke="#4ADE80" stroke-width="12" stroke-linecap="round" stroke-dasharray="263.89" stroke-dashoffset="263.89" transform="rotate(-90 60 60)" />
+                      <text id="emp-exp-donut-pct" class="svg-label-primary" x="60" y="57" text-anchor="middle" style="font-weight:800;font-size:19px;">0%</text>
+                      <text class="svg-label-muted" x="60" y="72" text-anchor="middle" style="font-size:9px;">APPROVED</text>
+                    </svg>
+                    <div>
+                      <strong style="display:block;font-size:14px;">Claim Approval Rate</strong>
+                      <span id="emp-exp-donut-sub" class="tabular-nums" style="font-size:12px;color:var(--on-surface-variant);">0 of 0 claims</span>
+                    </div>
+                  </div>
+
+                  <svg viewBox="0 0 265 114" width="100%" height="114" role="img" aria-label="Expense amounts by category in Sri Lankan Rupees">
+                    <text class="svg-label-primary" x="0" y="18" style="font-size:11px;font-weight:600;">Travel</text>
+                    <rect class="svg-track-bar" x="64" y="8" width="116" height="12" rx="6" />
+                    <rect id="emp-exp-bar-0" class="svg-bar-animate" x="64" y="8" width="0" height="12" rx="6" fill="#60A5FA" />
+                    <text id="emp-exp-lbl-0" x="186" y="18" class="tabular-nums svg-label-muted" style="font-size:10px;">Rs. 0</text>
+
+                    <text class="svg-label-primary" x="0" y="45" style="font-size:11px;font-weight:600;">Software</text>
+                    <rect class="svg-track-bar" x="64" y="35" width="116" height="12" rx="6" />
+                    <rect id="emp-exp-bar-1" class="svg-bar-animate" x="64" y="35" width="0" height="12" rx="6" fill="#2DD4BF" />
+                    <text id="emp-exp-lbl-1" x="186" y="45" class="tabular-nums svg-label-muted" style="font-size:10px;">Rs. 0</text>
+
+                    <text class="svg-label-primary" x="0" y="72" style="font-size:11px;font-weight:600;">Lunch</text>
+                    <rect class="svg-track-bar" x="64" y="62" width="116" height="12" rx="6" />
+                    <rect id="emp-exp-bar-2" class="svg-bar-animate" x="64" y="62" width="0" height="12" rx="6" fill="#F59E0B" />
+                    <text id="emp-exp-lbl-2" x="186" y="72" class="tabular-nums svg-label-muted" style="font-size:10px;">Rs. 0</text>
+
+                    <text class="svg-label-primary" x="0" y="99" style="font-size:11px;font-weight:600;">Office</text>
+                    <rect class="svg-track-bar" x="64" y="89" width="116" height="12" rx="6" />
+                    <rect id="emp-exp-bar-3" class="svg-bar-animate" x="64" y="89" width="0" height="12" rx="6" fill="#A78BFA" />
+                    <text id="emp-exp-lbl-3" x="186" y="99" class="tabular-nums svg-label-muted" style="font-size:10px;">Rs. 0</text>
+                  </svg>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- Multi-Step Accessible Forms & Team Roster -->
+          <section id="submit-requests" aria-label="Self-Service Forms and Team Directory" class="grid-12" style="align-items:start;">
+            <article class="card card-purple col-7">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
+                <div>
+                  <h2 class="font-headline" style="margin:0;font-size:20px;">Self-Service Request Wizard</h2>
+                  <p style="margin:2px 0 0;font-size:13px;color:var(--on-surface-variant);">Multi-step accessible forms with live balance calculation &amp; Form API validation.</p>
+                </div>
+                <div class="tablist" role="tablist" aria-label="Request Type">
+                  <button type="button" role="tab" aria-selected="true" class="tab-btn js-service-tab" data-tab="leave">Time Off</button>
+                  <button type="button" role="tab" aria-selected="false" class="tab-btn js-service-tab" data-tab="expense">Expense Receipt</button>
+                </div>
+              </div>
+
+              <div id="leave-panel-wrap">
+                <div id="leave-mode-grid" class="leave-mode-grid" role="group" aria-label="Choose Leave Type">
+                  <button type="button" class="leave-mode-card js-leave-mode-btn" data-leave-mode="annual" aria-pressed="false">
+                    <div class="leave-mode-top">
+                      <span class="leave-mode-title">Annual Leave</span>
+                      <span class="leave-mode-badge">Multi-Day</span>
+                    </div>
+                    <span class="leave-mode-sub">Full-day Annual, Sick &amp; Wellness wizard</span>
+                  </button>
+                  <button type="button" class="leave-mode-card js-leave-mode-btn" data-leave-mode="short" aria-pressed="false">
+                    <div class="leave-mode-top">
+                      <span class="leave-mode-title">Short Leave</span>
+                      <span class="leave-mode-badge">1.5 hrs</span>
+                    </div>
+                    <span class="leave-mode-sub">Fixed 1.5-hr same-day pass with timestamp</span>
+                  </button>
+                  <button type="button" class="leave-mode-card js-leave-mode-btn" data-leave-mode="half" aria-pressed="false">
+                    <div class="leave-mode-top">
+                      <span class="leave-mode-title">Half-Day Leave</span>
+                      <span class="leave-mode-badge">12 / Year</span>
+                    </div>
+                    <span class="leave-mode-sub">Morning or Afternoon session · 12/yr</span>
+                  </button>
+                </div>
+
+                <div id="leave-mode-prompt" class="leave-mode-prompt">
+                  Click <strong>Annual Leave</strong>, <strong>Short Leave</strong>, or <strong>Half-Day Leave</strong> above to open its form.
+                </div>
+
+                <!-- Annual / Multi-Day Leave Multi-Step Form -->
+                <form id="leave-form" hidden novalidate>
+                  <ol class="stepper" aria-label="Leave Request Steps">
+                    <li class="step-item" data-step="1" role="button" tabindex="0" aria-current="step">1. Dates &amp; Balance</li>
+                    <li class="step-item" data-step="2" role="button" tabindex="0">2. Handoff &amp; Doc</li>
+                    <li class="step-item" data-step="3" role="button" tabindex="0">3. Review</li>
+                  </ol>
+
+                  <fieldset class="step-panel step-panel-grid" data-step="1">
+                    <legend class="sr-only">Step 1: Select leave type and dates</legend>
+                    <label>
+                      <span style="font-size:12px;font-weight:600;display:block;margin-bottom:4px;">Leave type</span>
+                      <select id="leave-type" class="select">
+                        <option value="Annual Leave">Annual Leave</option>
+                        <option value="Sick &amp; Recovery">Sick &amp; Recovery</option>
+                        <option value="Wellness Day">Wellness Day</option>
+                      </select>
+                    </label>
+                    <label>
+                      <span style="font-size:12px;font-weight:600;display:block;margin-bottom:4px;">Start date</span>
+                      <input id="leave-start" type="date" required class="input tabular-nums" />
+                    </label>
+                    <label>
+                      <span style="font-size:12px;font-weight:600;display:block;margin-bottom:4px;">End date</span>
+                      <input id="leave-end" type="date" required class="input tabular-nums" />
+                    </label>
+
+                    <div id="leave-calc-status" role="status" aria-live="polite" class="tabular-nums" style="grid-column:1 / -1;padding:10px 12px;border-radius:12px;background:var(--surface-low);border:1px solid var(--outline-variant);font-size:13px;"></div>
+
+                    <div style="grid-column:1 / -1;display:flex;justify-content:flex-end;">
+                      <button type="button" class="btn btn-purple" data-next-step="2">Continue</button>
+                    </div>
+                  </fieldset>
+
+                  <fieldset class="step-panel step-panel-stack" data-step="2" hidden>
+                    <legend class="sr-only">Step 2: Handoff note and optional document</legend>
+                    <label>
+                      <span style="font-size:12px;font-weight:600;display:block;margin-bottom:4px;">Reason / handoff note (min 8 chars)</span>
+                      <input id="leave-note" type="text" required minlength="8" placeholder="Enter leave reason and handoff contact" class="input" />
+                    </label>
+                    <label>
+                      <span style="font-size:12px;font-weight:600;display:block;margin-bottom:4px;">Supporting document (optional PDF/PNG/JPG/WEBP, max 5 MB)</span>
+                      <input id="leave-doc-file" type="file" accept=".pdf,image/png,image/jpeg,image/webp" class="input" />
+                    </label>
+                    <p id="leave-doc-name" hidden style="margin:0;font-size:12px;color:var(--success);font-weight:600;"></p>
+                    <div style="display:flex;justify-content:space-between;">
+                      <button type="button" class="btn btn-outline" data-prev-step="1">Back</button>
+                      <button type="button" class="btn btn-purple" data-next-step="3">Continue</button>
+                    </div>
+                  </fieldset>
+
+                  <fieldset class="step-panel step-panel-stack" data-step="3" hidden>
+                    <legend class="sr-only">Step 3: Review and submit</legend>
+                    <div id="leave-review-summary" style="padding:12px;border-radius:12px;background:var(--surface-low);border:1px solid var(--outline-variant);font-size:14px;"></div>
+                    <div style="display:flex;justify-content:space-between;">
+                      <button type="button" class="btn btn-outline" data-prev-step="2">Back</button>
+                      <button type="submit" class="btn btn-purple">Submit Leave Request</button>
+                    </div>
+                  </fieldset>
+
+                  <p id="leave-feedback" hidden role="status" aria-live="polite" style="margin:12px 0 0;padding:10px 12px;border-radius:10px;background:var(--success-container);color:var(--on-success-container);border:1px solid rgba(74,222,128,0.3);font-size:13px;font-weight:600;"></p>
+                </form>
+
+                <!-- Short Leave Compact Form -->
+                <form id="short-leave-form" class="leave-quick-form" hidden novalidate>
+                  <div class="leave-ts-bar">
+                    <strong style="color:var(--on-surface-strong);">Short Leave Request (1.5 hrs · Date &amp; Time)</strong>
+                    <span id="short-leave-ts-badge" class="font-mono tabular-nums" style="color:var(--secondary);font-weight:700;">Timestamp: --</span>
+                  </div>
+
+                  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;">
+                    <label>
+                      <span style="font-size:12px;font-weight:600;display:block;margin-bottom:4px;">Leave Date</span>
+                      <input id="short-leave-date" type="date" required class="input tabular-nums" />
+                    </label>
+                    <label>
+                      <span style="font-size:12px;font-weight:600;display:block;margin-bottom:4px;">Start Time</span>
+                      <input id="short-leave-start" type="time" value="09:00" required class="input tabular-nums" />
+                    </label>
+                    <label>
+                      <span style="font-size:12px;font-weight:600;display:block;margin-bottom:4px;">End Time (1.5 hrs)</span>
+                      <input id="short-leave-end" type="time" value="10:30" required class="input tabular-nums" />
+                    </label>
+                  </div>
+
+                  <div id="short-leave-status" role="status" aria-live="polite" class="tabular-nums" style="padding:10px 12px;border-radius:12px;background:var(--surface-low);border:1px solid var(--outline-variant);font-size:13px;"></div>
+
+                  <label>
+                    <span style="font-size:12px;font-weight:600;display:block;margin-bottom:4px;">Reason / Handoff Note (min 5 chars)</span>
+                    <input id="short-leave-note" type="text" required minlength="5" placeholder="Reason for short leave &amp; teammate coverage" class="input" />
+                  </label>
+
+                  <div style="display:flex;justify-content:flex-end;">
+                    <button type="submit" class="btn btn-teal">Submit Short Leave</button>
+                  </div>
+
+                  <p id="short-leave-feedback" hidden role="status" aria-live="polite" style="margin:0;padding:10px 12px;border-radius:10px;background:var(--success-container);color:var(--on-success-container);border:1px solid rgba(74,222,128,0.3);font-size:13px;font-weight:600;"></p>
+                </form>
+
+                <!-- Half-Day Leave Compact Form -->
+                <form id="half-day-leave-form" class="leave-quick-form" hidden novalidate>
+                  <div class="leave-ts-bar">
+                    <strong style="color:var(--on-surface-strong);">Half-Day Leave Request (12 / Year Allowance)</strong>
+                    <span id="half-leave-ts-badge" class="font-mono tabular-nums" style="color:var(--amber-glow);font-weight:700;">Timestamp: --</span>
+                  </div>
+
+                  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;">
+                    <label>
+                      <span style="font-size:12px;font-weight:600;display:block;margin-bottom:4px;">Leave Date</span>
+                      <input id="half-leave-date" type="date" required class="input tabular-nums" />
+                    </label>
+                    <label>
+                      <span style="font-size:12px;font-weight:600;display:block;margin-bottom:4px;">Session</span>
+                      <select id="half-leave-session" class="select">
+                        <option value="First Half (Morning)">First Half (Morning)</option>
+                        <option value="Second Half (Afternoon)">Second Half (Afternoon)</option>
+                      </select>
+                    </label>
+                    <label>
+                      <span style="font-size:12px;font-weight:600;display:block;margin-bottom:4px;">From Time</span>
+                      <input id="half-leave-start" type="time" value="08:30" required class="input tabular-nums" />
+                    </label>
+                    <label>
+                      <span style="font-size:12px;font-weight:600;display:block;margin-bottom:4px;">To Time</span>
+                      <input id="half-leave-end" type="time" value="12:30" required class="input tabular-nums" />
+                    </label>
+                  </div>
+
+                  <div id="half-leave-status" role="status" aria-live="polite" class="tabular-nums" style="padding:10px 12px;border-radius:12px;background:var(--surface-low);border:1px solid var(--outline-variant);font-size:13px;"></div>
+
+                  <label>
+                    <span style="font-size:12px;font-weight:600;display:block;margin-bottom:4px;">Reason / Handoff Note (min 5 chars)</span>
+                    <input id="half-leave-note" type="text" required minlength="5" placeholder="Reason for half-day leave &amp; handoff contact" class="input" />
+                  </label>
+
+                  <div style="display:flex;justify-content:flex-end;">
+                    <button type="submit" class="btn btn-purple">Submit Half-Day Leave</button>
+                  </div>
+
+                  <p id="half-leave-feedback" hidden role="status" aria-live="polite" style="margin:0;padding:10px 12px;border-radius:10px;background:var(--success-container);color:var(--on-success-container);border:1px solid rgba(74,222,128,0.3);font-size:13px;font-weight:600;"></p>
+                </form>
+              </div>
+
+              <!-- Expense Receipt Multi-Step Form -->
+              <form id="expense-form" hidden novalidate>
+                <ol class="stepper" aria-label="Expense Claim Steps">
+                  <li class="step-item" data-step="1" role="button" tabindex="0" aria-current="step">1. Amount &amp; Category</li>
+                  <li class="step-item" data-step="2" role="button" tabindex="0">2. Receipt Upload</li>
+                  <li class="step-item" data-step="3" role="button" tabindex="0">3. Review</li>
+                </ol>
+
+                <fieldset class="step-panel step-panel-grid" data-step="1">
+                  <legend class="sr-only">Step 1: Expense category and amount in Sri Lankan Rupees</legend>
+                  <label>
+                    <span style="font-size:12px;font-weight:600;display:block;margin-bottom:4px;">Category</span>
+                    <select id="expense-cat" class="select">
+                      <option>Client Travel</option>
+                      <option>Software &amp; Tools</option>
+                      <option>Team Lunch</option>
+                      <option>Home Office</option>
+                    </select>
+                  </label>
+                  <label>
+                    <span style="font-size:12px;font-weight:600;display:block;margin-bottom:4px;">Amount (LKR — Rs.)</span>
+                    <input id="expense-amount" type="number" step="0.01" min="1" max="10000000" required placeholder="e.g. 5000.00" class="input tabular-nums" />
+                  </label>
+                  <div style="grid-column:1 / -1;display:flex;justify-content:flex-end;">
+                    <button type="button" class="btn btn-fuchsia" data-next-step="2">Continue</button>
+                  </div>
+                </fieldset>
+
+                <fieldset class="step-panel step-panel-stack" data-step="2" hidden>
+                  <legend class="sr-only">Step 2: Receipt file upload and merchant note</legend>
+                  <label>
+                    <span style="font-size:12px;font-weight:600;display:block;margin-bottom:4px;">Receipt File (PDF, PNG, JPG, WEBP · max 5 MB)</span>
+                    <input id="expense-file" type="file" required accept=".pdf,image/png,image/jpeg,image/webp" class="input" />
+                  </label>
+                  <div id="expense-preview-box" hidden style="padding:10px;border-radius:10px;background:var(--surface-low);border:1px solid var(--outline-variant);"></div>
+                  <label>
+                    <span style="font-size:12px;font-weight:600;display:block;margin-bottom:4px;">Merchant &amp; note (min 5 chars)</span>
+                    <input id="expense-note" type="text" required minlength="5" placeholder="Enter merchant name and receipt reference" class="input" />
+                  </label>
+                  <div style="display:flex;justify-content:space-between;">
+                    <button type="button" class="btn btn-outline" data-prev-step="1">Back</button>
+                    <button type="button" class="btn btn-fuchsia" data-next-step="3">Continue</button>
+                  </div>
+                </fieldset>
+
+                <fieldset class="step-panel step-panel-stack" data-step="3" hidden>
+                  <legend class="sr-only">Step 3: Review and submit expense claim</legend>
+                  <div id="expense-review-summary" style="padding:14px;border-radius:12px;background:var(--surface-low);border:1px solid var(--outline-variant);font-size:14px;line-height:1.5;"></div>
+                  <div style="display:flex;justify-content:space-between;">
+                    <button type="button" class="btn btn-outline" data-prev-step="2">Back</button>
+                    <button type="submit" class="btn btn-fuchsia">Submit Expense Claim</button>
+                  </div>
+                </fieldset>
+
+                <p id="expense-feedback" hidden role="status" aria-live="polite" style="margin:12px 0 0;padding:10px 12px;border-radius:10px;background:var(--success-container);color:var(--on-success-container);border:1px solid rgba(74,222,128,0.3);font-size:13px;font-weight:600;"></p>
+              </form>
+            </article>
+
+            <article class="card card-purple col-5" style="display:flex;flex-direction:column;gap:14px;">
+              <header style="display:flex;justify-content:space-between;align-items:center;">
+                <div>
+                  <h2 class="font-headline" style="margin:0;font-size:20px;">Team Directory</h2>
+                  <p style="margin:2px 0 0;font-size:13px;color:var(--on-surface-variant);">Registered colleagues &amp; availability</p>
+                </div>
+                <span class="material-symbols-outlined" style="color:var(--fuchsia-spark);" aria-hidden="true">groups</span>
+              </header>
+              <div id="team-colleagues-list" style="display:flex;flex-direction:column;gap:10px;"></div>
+            </article>
+          </section>
+
+          <!-- Request Status Tracking (Separated: Leave Requests & Expense Claims) -->
+          <section id="status-tracking" aria-labelledby="tracking-heading">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
+              <div>
+                <h2 id="tracking-heading" class="font-headline" style="margin:0;font-size:20px;">Request Status Tracking</h2>
+                <p style="margin:3px 0 0;font-size:13px;color:var(--on-surface-variant);">Leave requests and expense claims are separated below for clearer tracking.</p>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                <button id="emp-download-decisions-csv" type="button" class="btn btn-outline" style="padding:7px 13px;font-size:12px;">
+                  <span class="material-symbols-outlined" style="font-size:16px;" aria-hidden="true">download</span>
+                  <span>Download All (CSV)</span>
+                </button>
+                <div class="tablist" role="tablist" aria-label="Filter Requests by Status">
+                  <button type="button" role="tab" aria-selected="true" class="tab-btn js-status-filter" data-status="All">All</button>
+                  <button type="button" role="tab" aria-selected="false" class="tab-btn js-status-filter" data-status="Pending">Pending</button>
+                  <button type="button" role="tab" aria-selected="false" class="tab-btn js-status-filter" data-status="Approved">Approved</button>
+                  <button type="button" role="tab" aria-selected="false" class="tab-btn js-status-filter" data-status="Rejected">Rejected</button>
+                </div>
+              </div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:20px;">
+              <!-- Leave Requests Tracking -->
+              <article class="card card-purple" style="padding:18px 20px;" aria-labelledby="leave-tracking-heading">
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+                  <div style="display:flex;align-items:center;gap:10px;">
+                    <span class="material-symbols-outlined" style="color:var(--primary);" aria-hidden="true">calendar_month</span>
+                    <h3 id="leave-tracking-heading" class="font-headline" style="margin:0;font-size:17px;">Leave Requests</h3>
+                    <span id="emp-leave-tracking-count" class="pill pill-purple">0</span>
+                  </div>
+                  <button id="emp-download-leave-csv" type="button" class="btn btn-outline" style="padding:6px 12px;font-size:12px;">
+                    <span class="material-symbols-outlined" style="font-size:15px;" aria-hidden="true">download</span>
+                    <span>Leave CSV</span>
+                  </button>
+                </div>
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th scope="col">Request ID</th>
+                        <th scope="col">Leave Type</th>
+                        <th scope="col">Dates &amp; Details</th>
+                        <th scope="col">Submitted</th>
+                        <th scope="col">Status</th>
+                        <th scope="col">Decision Date</th>
+                        <th scope="col" style="text-align:right;">Action</th>
+                      </tr>
+                    </thead>
+                    <tbody id="emp-leave-tracking-tbody"></tbody>
+                  </table>
+                </div>
+              </article>
+
+              <!-- Expense Claims Tracking -->
+              <article class="card card-teal" style="padding:18px 20px;" aria-labelledby="expense-tracking-heading">
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+                  <div style="display:flex;align-items:center;gap:10px;">
+                    <span class="material-symbols-outlined" style="color:var(--secondary);" aria-hidden="true">receipt_long</span>
+                    <h3 id="expense-tracking-heading" class="font-headline" style="margin:0;font-size:17px;">Expense Claims</h3>
+                    <span id="emp-expense-tracking-count" class="pill pill-teal">0</span>
+                  </div>
+                  <button id="emp-download-expense-csv" type="button" class="btn btn-outline" style="padding:6px 12px;font-size:12px;">
+                    <span class="material-symbols-outlined" style="font-size:15px;" aria-hidden="true">download</span>
+                    <span>Expense CSV</span>
+                  </button>
+                </div>
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th scope="col">Claim ID</th>
+                        <th scope="col">Category</th>
+                        <th scope="col">Amount &amp; Details</th>
+                        <th scope="col">Receipt</th>
+                        <th scope="col">Submitted</th>
+                        <th scope="col">Status</th>
+                        <th scope="col">Decision Date</th>
+                        <th scope="col" style="text-align:right;">Action</th>
+                      </tr>
+                    </thead>
+                    <tbody id="emp-expense-tracking-tbody"></tbody>
+                  </table>
+                </div>
+              </article>
+            </div>
+          </section>
+        </div>
+
+        <!-- Onboarding Media -->
+        <section id="onboarding-media" aria-labelledby="media-heading">
+          <h2 id="media-heading" class="font-headline" style="margin:0 0 12px;font-size:20px;">HR Onboarding Media &amp; Policy Guides</h2>
+          <div class="grid-3">
+            <article class="card card-purple">
+              <figure style="margin:0 0 12px;">
+                <div class="onboarding-video-box" style="width:100%;max-width:100%;overflow:hidden;border-radius:14px;">
+                  <video class="onboarding-video js-onboarding-video" controls playsinline preload="metadata" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;border-radius:14px;background:#000000;" aria-label="Leave Policy briefing video">
+                    <source src="/assets/videos/video1.mp4" type="video/mp4">
+                    <source src="/assets/videos/video1.mp4.mp4" type="video/mp4">
+                    Your browser does not support HTML5 video.
+                  </video>
+                  <div class="onboarding-video-fallback" hidden>
+                    <svg viewBox="0 0 240 100" width="100%" height="96" role="img" aria-label="Leave Policy briefing cover">
+                      <rect width="240" height="100" rx="14" fill="#1E4E79"/>
+                      <circle cx="204" cy="24" r="28" fill="#60A5FA" fill-opacity="0.35"/>
+                      <circle cx="120" cy="50" r="18" fill="#FFFFFF"/>
+                      <polygon points="115,42 129,50 115,58" fill="#1E4E79"/>
+                    </svg>
+                    <span class="onboarding-video-hint">Place <code>video1.mp4</code> in <code>assets/videos/</code> to play</span>
+                  </div>
+                </div>
+                <figcaption style="font-size:12px;color:var(--primary);font-weight:700;margin-top:8px;">Policy · Video 1 briefing</figcaption>
+              </figure>
+              <h3 style="margin:0 0 6px;font-size:16px;">Leave &amp; Carryover Guidelines</h3>
+              <p style="margin:0 0 10px;font-size:13px;color:var(--on-surface-variant);">Annual leave accrual rules, carryover limits, and async handoff norms.</p>
+              <details>
+                <summary style="font-size:12px;font-weight:600;color:var(--primary);cursor:pointer;">Read accessible transcript</summary>
+                <p style="font-size:12px;color:var(--on-surface-variant);margin:8px 0 0;">Check your remaining leave balance in real time before submitting dates in the wizard.</p>
+              </details>
+            </article>
+
+            <article class="card card-purple">
+              <figure style="margin:0 0 12px;">
+                <div class="onboarding-video-box" style="width:100%;max-width:100%;overflow:hidden;border-radius:14px;">
+                  <video class="onboarding-video js-onboarding-video" controls playsinline preload="metadata" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;border-radius:14px;background:#000000;" aria-label="Receipt and Reimbursement SLA video">
+                    <source src="/assets/videos/video2.mp4" type="video/mp4">
+                    <source src="/assets/videos/video2.mp4.mp4" type="video/mp4">
+                    Your browser does not support HTML5 video.
+                  </video>
+                  <div class="onboarding-video-fallback" hidden>
+                    <svg viewBox="0 0 240 100" width="100%" height="96" role="img" aria-label="Receipt and Reimbursement SLA cover">
+                      <rect width="240" height="100" rx="14" fill="#0F766E"/>
+                      <circle cx="38" cy="78" r="26" fill="#22D3EE" fill-opacity="0.45"/>
+                      <circle cx="120" cy="50" r="18" fill="#FFFFFF"/>
+                      <polygon points="115,42 129,50 115,58" fill="#0F766E"/>
+                    </svg>
+                    <span class="onboarding-video-hint">Place <code>video2.mp4</code> in <code>assets/videos/</code> to play</span>
+                  </div>
+                </div>
+                <figcaption style="font-size:12px;color:var(--secondary);font-weight:700;margin-top:8px;">Finance · Video 2 guide</figcaption>
+              </figure>
+              <h3 style="margin:0 0 6px;font-size:16px;">Receipt &amp; Reimbursement SLA</h3>
+              <p style="margin:0 0 10px;font-size:13px;color:var(--on-surface-variant);">Upload itemized PDF or image receipts for manager review.</p>
+              <details>
+                <summary style="font-size:12px;font-weight:600;color:var(--secondary);cursor:pointer;">Read accessible transcript</summary>
+                <p style="font-size:12px;color:var(--on-surface-variant);margin:8px 0 0;">Attach PDF, PNG, JPG, or WEBP receipts under 5 MB. Approved LKR claims and leave totals are exported in the XML handover feed for your external payroll system.</p>
+              </details>
+            </article>
+
+            <article class="card card-purple">
+              <figure style="margin:0 0 12px;">
+                <div class="onboarding-video-box" style="width:100%;max-width:100%;overflow:hidden;border-radius:14px;">
+                  <video class="onboarding-video js-onboarding-video" controls playsinline preload="metadata" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;border-radius:14px;background:#000000;" aria-label="Wellness and Recharge Playbook video">
+                    <source src="/assets/videos/video3.mp4" type="video/mp4">
+                    <source src="/assets/videos/video3.mp4.mp4" type="video/mp4">
+                    Your browser does not support HTML5 video.
+                  </video>
+                  <div class="onboarding-video-fallback" hidden>
+                    <svg viewBox="0 0 240 100" width="100%" height="96" role="img" aria-label="Wellness and Recharge Playbook cover">
+                      <rect width="240" height="100" rx="14" fill="#9A3412"/>
+                      <circle cx="195" cy="75" r="30" fill="#F59E0B" fill-opacity="0.45"/>
+                      <circle cx="120" cy="50" r="18" fill="#FFFFFF"/>
+                      <polygon points="115,42 129,50 115,58" fill="#9A3412"/>
+                    </svg>
+                    <span class="onboarding-video-hint">Place <code>video3.mp4</code> in <code>assets/videos/</code> to play</span>
+                  </div>
+                </div>
+                <figcaption style="font-size:12px;color:var(--tertiary);font-weight:700;margin-top:8px;">Wellbeing · Video 3 briefing</figcaption>
+              </figure>
+              <h3 style="margin:0 0 6px;font-size:16px;">Wellness &amp; Recharge Playbook</h3>
+              <p style="margin:0 0 10px;font-size:13px;color:var(--on-surface-variant);">Request wellness days with low-friction manager sign-off.</p>
+              <details>
+                <summary style="font-size:12px;font-weight:600;color:var(--tertiary);cursor:pointer;">Read accessible transcript</summary>
+                <p style="font-size:12px;color:var(--on-surface-variant);margin:8px 0 0;">Schedule recharge days using the multi-step wizard and include handoff details for your department.</p>
+              </details>
+            </article>
+          </div>
+        </section>
+
+        <!-- Confidential HR Complaint Card (Last Card) -->
+        <section id="hr-complaints" aria-labelledby="emp-complaints-heading">
+          <div class="grid-12" style="align-items:start;">
+            <article class="card card-purple col-5" style="display:flex;flex-direction:column;gap:12px;">
+              <header style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;">
+                <div>
+                  <h2 id="emp-complaints-heading" class="font-headline" style="margin:0;font-size:20px;">Confidential HR Complaint</h2>
+                  <p style="margin:2px 0 0;font-size:13px;color:var(--on-surface-variant);">Report a concern about another employee or department manager directly to HR.</p>
+                </div>
+                <span class="pill pill-purple" style="font-size:11px;">HR ONLY</span>
+              </header>
+
+              <form id="hr-complaint-form" novalidate style="display:flex;flex-direction:column;gap:12px;">
+                <div class="leave-ts-bar">
+                  <strong style="color:var(--on-surface-strong);">Direct to HR Admin</strong>
+                  <span id="complaint-ts-badge" class="font-mono tabular-nums" style="color:var(--primary);font-weight:700;">Timestamp: --</span>
+                </div>
+
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                  <label>
+                    <span style="font-size:12px;font-weight:600;display:block;margin-bottom:4px;">Complaint About</span>
+                    <select id="complaint-target-type" class="select">
+                      <option value="employee">Another Employee</option>
+                      <option value="manager">Department Manager</option>
+                    </select>
+                  </label>
+                  <label>
+                    <span style="font-size:12px;font-weight:600;display:block;margin-bottom:4px;">Concern Category</span>
+                    <select id="complaint-category" class="select">
+                      <option value="Workplace Conduct">Workplace Conduct</option>
+                      <option value="Management Concern">Management Concern</option>
+                      <option value="Workload &amp; Scheduling">Workload &amp; Scheduling</option>
+                      <option value="Communication Issue">Communication Issue</option>
+                      <option value="Policy &amp; Fairness">Policy &amp; Fairness</option>
+                      <option value="Other">Other</option>
+                    </select>
+                  </label>
+                </div>
+
+                <label>
+                  <span style="font-size:12px;font-weight:600;display:block;margin-bottom:4px;">Select Person</span>
+                  <select id="complaint-target-id" required class="select"></select>
+                </label>
+
+                <label>
+                  <span style="font-size:12px;font-weight:600;display:block;margin-bottom:4px;">Complaint Details (min 10 chars)</span>
+                  <textarea id="complaint-details" rows="3" minlength="10" required placeholder="Describe what happened clearly so HR can consider and follow up..." class="input" style="resize:vertical;"></textarea>
+                </label>
+
+                <div style="display:flex;justify-content:flex-end;">
+                  <button type="submit" class="btn btn-purple">Send Complaint to HR</button>
+                </div>
+
+                <p id="complaint-feedback" hidden role="status" aria-live="polite" style="margin:0;padding:10px 12px;border-radius:10px;background:var(--success-container);color:var(--on-success-container);border:1px solid rgba(74,222,128,0.3);font-size:13px;font-weight:600;"></p>
+              </form>
+            </article>
+
+            <article class="card card-purple col-7" style="display:flex;flex-direction:column;gap:12px;">
+              <header style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+                <div>
+                  <h3 class="font-headline" style="margin:0;font-size:18px;">My Submitted HR Complaints &amp; Responses</h3>
+                  <p style="margin:2px 0 0;font-size:12px;color:var(--on-surface-variant);">See when HR marks your complaint under consideration and read HR updates.</p>
+                </div>
+                <span id="emp-complaints-count" class="pill pill-purple tabular-nums">0</span>
+              </header>
+              <div id="emp-complaints-list" style="display:flex;flex-direction:column;gap:10px;"></div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Receipt Viewer Modal -->
+  <div id="receipt-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="receipt-modal-title">
+    <div class="modal-panel">
+      <header style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px;">
+        <div>
+          <h2 id="receipt-modal-title" class="font-headline" style="margin:0;font-size:18px;">Receipt Attachment</h2>
+          <span id="receipt-modal-meta" class="font-mono" style="font-size:12px;color:var(--on-surface-variant);"></span>
+        </div>
+        <button type="button" class="icon-btn js-close-modal" aria-label="Close receipt dialog">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      </header>
+      <div id="receipt-modal-body" style="min-height:120px;display:flex;justify-content:center;align-items:center;background:var(--surface-low);border:1px solid var(--outline-variant);border-radius:14px;padding:12px;"></div>
+      <footer style="display:flex;justify-content:flex-end;gap:10px;margin-top:16px;">
+        <button type="button" class="btn btn-outline js-close-modal">Close</button>
+        <a id="receipt-download-link" href="#" download class="btn btn-purple">Download Receipt</a>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Edit & Resubmit Rejected Expense Claim Modal -->
+  <div id="resubmit-expense-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="resubmit-exp-title">
+    <div class="modal-panel" style="max-width:520px;">
+      <header style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px;">
+        <div>
+          <span id="resubmit-exp-id-badge" class="pill pill-rejected font-mono tabular-nums" style="margin-bottom:6px;">EXP-000</span>
+          <h2 id="resubmit-exp-title" class="font-headline" style="margin:0;font-size:19px;">Edit &amp; Resubmit Rejected Claim</h2>
+          <span style="font-size:12px;color:var(--on-surface-variant);">Update this rejected claim and upload a clearer payment bill — no duplicate claim is created.</span>
+        </div>
+        <button type="button" class="icon-btn js-close-modal" aria-label="Close resubmit claim dialog">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <div id="resubmit-exp-reason-box" hidden style="margin-bottom:14px;padding:10px 12px;border-radius:12px;background:var(--error-container);color:var(--on-error-container);font-size:13px;">
+        <strong>Manager Rejection Reason:</strong> <span id="resubmit-exp-reason-text"></span>
+      </div>
+
+      <form id="resubmit-expense-form" novalidate style="display:flex;flex-direction:column;gap:12px;">
+        <input id="resubmit-exp-id" type="hidden" value="" />
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <label>
+            <span style="font-size:12px;font-weight:600;display:block;margin-bottom:4px;">Category</span>
+            <select id="resubmit-exp-cat" class="select">
+              <option>Client Travel</option>
+              <option>Software &amp; Tools</option>
+              <option>Team Lunch</option>
+              <option>Home Office</option>
+            </select>
+          </label>
+          <label>
+            <span style="font-size:12px;font-weight:600;display:block;margin-bottom:4px;">Amount (LKR — Rs.)</span>
+            <input id="resubmit-exp-amount" type="number" step="0.01" min="1" max="10000000" required class="input tabular-nums" />
+          </label>
+        </div>
+
+        <label>
+          <span style="font-size:12px;font-weight:600;display:block;margin-bottom:4px;">Merchant &amp; Note (min 5 chars)</span>
+          <input id="resubmit-exp-note" type="text" required minlength="5" placeholder="Enter merchant name and updated bill reference" class="input" />
+        </label>
+
+        <label>
+          <span style="font-size:12px;font-weight:600;display:block;margin-bottom:4px;">Upload Clear Payment Bill / Receipt (PDF, PNG, JPG, WEBP · max 5 MB)</span>
+          <input id="resubmit-exp-file" type="file" accept=".pdf,image/png,image/jpeg,image/webp" class="input" />
+          <span id="resubmit-exp-current-file" style="font-size:11px;color:var(--on-surface-variant);display:block;margin-top:4px;"></span>
+        </label>
+
+        <div id="resubmit-exp-preview" hidden style="padding:10px;border-radius:10px;background:var(--surface-low);border:1px solid var(--outline-variant);"></div>
+        <p id="resubmit-exp-error" hidden class="alert-error" style="margin:0;"></p>
+
+        <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:6px;">
+          <button type="button" class="btn btn-outline js-close-modal">Cancel</button>
+          <button type="submit" class="btn btn-purple">Save &amp; Resubmit Claim</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</body>
+</html>
