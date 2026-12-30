@@ -1,0 +1,804 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Department Manager Dashboard (Teal) — WorkMate ColorVerse</title>
+  <meta name="description" content="Department Manager portal with one-click approval queue, receipt inspection, and live team presence overview." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('workmate_colorverse_theme_v1');
+        document.documentElement.setAttribute('data-theme', t === 'light' ? 'light' : 'dark');
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="/assets/css/colorverse.css?v=20261216" />
+  <script src="/assets/js/jquery-3.7.1.min.js" defer></script>
+  <script src="/assets/js/app.js?v=20261216" defer></script>
+</head>
+<body class="page-shell theme-teal" data-page="manager">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div class="orb orb-teal-1" aria-hidden="true"></div>
+  <div class="orb orb-teal-2" aria-hidden="true"></div>
+
+  <div class="dashboard-shell">
+    <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+    <aside id="portal-sidebar" class="sidebar sidebar-teal" aria-label="Manager Portal Sidebar">
+      <div>
+        <div class="sidebar-header-row">
+          <div class="brand">
+            <div class="brand-badge">
+              <img src="/assets/images/workmate-office-logo.jpg" alt="WorkMate Office Logo" class="brand-logo" referrerpolicy="no-referrer" />
+            </div>
+            <div>
+              <strong class="font-display" style="font-size:18px;display:block;line-height:1.1;">WorkMate</strong>
+              <span style="font-size:11px;font-weight:700;opacity:0.9;">COLORVERSE</span>
+            </div>
+          </div>
+          <button type="button" class="sidebar-ctrl-btn js-hide-sidebar" title="Close menu" aria-label="Close menu bar">
+            <span class="material-symbols-outlined" style="font-size:18px;" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <nav class="nav-list" aria-label="Manager Sections">
+          <span class="nav-section-label">MANAGER MENU BAR</span>
+          <a href="#kpis" class="nav-link active">
+            <span class="nav-link-main">
+              <span class="material-symbols-outlined" style="font-size:18px;" aria-hidden="true">space_dashboard</span>
+              <span>Manager Overview</span>
+            </span>
+          </a>
+          <a href="#pending-approvals" class="nav-link">
+            <span class="nav-link-main">
+              <span class="material-symbols-outlined" style="font-size:18px;" aria-hidden="true">approval</span>
+              <span>Approval Queue</span>
+            </span>
+            <span id="nav-mgr-pending-count" class="nav-link-count">0</span>
+          </a>
+          <a href="#mgr-my-leave" class="nav-link">
+            <span class="nav-link-main">
+              <span class="material-symbols-outlined" style="font-size:18px;" aria-hidden="true">event_available</span>
+              <span>My Leave</span>
+            </span>
+            <span id="nav-mgr-my-leave-count" class="nav-link-count">0</span>
+          </a>
+          <a href="#special-events" class="nav-link">
+            <span class="nav-link-main">
+              <span class="material-symbols-outlined" style="font-size:18px;" aria-hidden="true">event</span>
+              <span>Special Events</span>
+            </span>
+            <span id="nav-mgr-events-count" class="nav-link-count">0</span>
+          </a>
+          <a href="#team-overview" class="nav-link">
+            <span class="nav-link-main">
+              <span class="material-symbols-outlined" style="font-size:18px;" aria-hidden="true">groups</span>
+              <span>Team Overview</span>
+            </span>
+          </a>
+          <a href="#hr-complaints" class="nav-link">
+            <span class="nav-link-main">
+              <span class="material-symbols-outlined" style="font-size:18px;" aria-hidden="true">report</span>
+              <span>HR Complaints</span>
+            </span>
+            <span id="nav-mgr-comp-count" class="nav-link-count">0</span>
+          </a>
+
+          <div class="portal-switch">
+            <span class="nav-section-label">SWITCH ROLE PORTAL</span>
+            <div class="portal-switch-grid">
+              <a href="employee.html" class="portal-chip">Emp</a>
+              <a href="manager.html" class="portal-chip active">Mgr</a>
+              <a href="admin.html" class="portal-chip">Admin</a>
+            </div>
+          </div>
+        </nav>
+      </div>
+
+      <footer class="profile-card">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <button type="button" class="avatar-trigger-btn js-open-avatar-modal" title="Update profile picture" aria-label="Update profile picture">
+            <span id="sidebar-mgr-avatar"><span class="avatar-fallback" style="width:40px;height:40px;">DM</span></span>
+            <span class="avatar-cam-badge" aria-hidden="true">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            </span>
+          </button>
+          <div style="min-width:0;">
+            <strong id="sidebar-mgr-name" style="display:block;font-size:14px;">Department Manager</strong>
+            <span id="sidebar-mgr-role" style="font-size:12px;opacity:0.9;">Approval Console</span>
+          </div>
+        </div>
+        <button type="button" class="profile-photo-edit-btn js-open-avatar-modal">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          <span>Edit Profile Photo</span>
+        </button>
+        <button type="button" class="profile-photo-edit-btn js-open-change-password-modal">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span>Change Password</span>
+        </button>
+        <a href="index.html" class="btn-signout">
+          <span class="material-symbols-outlined" style="font-size:16px;" aria-hidden="true">logout</span>
+          Sign Out
+        </a>
+      </footer>
+    </aside>
+
+    <div class="workspace">
+      <header class="topbar">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <button id="mobile-menu-toggle" type="button" class="btn btn-outline mobile-menu-btn" aria-expanded="false" aria-controls="portal-sidebar">
+            <span class="material-symbols-outlined js-menu-btn-icon" aria-hidden="true">menu</span>
+            <span class="js-menu-btn-label">Menu</span>
+          </button>
+          <div>
+            <span id="mgr-dept-pill" class="pill pill-teal">DEPARTMENT MANAGER HUB</span>
+            <h1 id="mgr-dept-title" class="font-headline" style="margin:4px 0 0;font-size:24px;">Team Operations</h1>
+          </div>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+          <label id="mgr-dept-select-wrap" style="display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:var(--on-surface-variant);">
+            <span>Department:</span>
+            <select id="mgr-dept-select" aria-label="Select Department to Manage" class="select" style="width:auto;min-width:160px;padding:6px 12px;border-radius:9999px;font-size:12px;font-weight:700;">
+              <option value="Engineering">Engineering</option>
+              <option value="Product Design">Product Design</option>
+              <option value="Growth & Sales">Growth &amp; Sales</option>
+              <option value="People & Ops">People &amp; Ops</option>
+            </select>
+          </label>
+          <div class="theme-switcher" role="group" aria-label="Color theme">
+            <button type="button" class="theme-switch-btn js-theme-choice" data-theme-choice="light" aria-pressed="false" title="Switch to Light theme">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+              <span>Light</span>
+            </button>
+            <button type="button" class="theme-switch-btn js-theme-choice" data-theme-choice="dark" aria-pressed="true" title="Switch to Dark theme">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+              <span>Dark</span>
+            </button>
+          </div>
+          <time class="pill tabular-nums js-today-date" style="background:var(--surface-low);border:1px solid var(--outline-variant);color:var(--on-surface-variant);"></time>
+
+          <div class="notif-wrap">
+            <button id="notif-btn" type="button" class="icon-btn" aria-label="Notifications" aria-expanded="false" aria-controls="notif-popover">
+              <span class="material-symbols-outlined" aria-hidden="true">notifications</span>
+              <span id="notif-dot" hidden class="notif-dot" style="background:var(--teal-glow);"></span>
+            </button>
+            <div id="notif-popover" class="notif-popover" hidden role="region" aria-label="Manager Notifications">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                <strong style="font-size:14px;">Team Updates</strong>
+                <button id="mark-read-btn" type="button" style="background:none;border:0;color:var(--secondary);font-size:12px;font-weight:600;cursor:pointer;">Mark all read</button>
+              </div>
+              <div id="notif-list" style="display:flex;flex-direction:column;gap:8px;"></div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main id="main-content" class="content">
+        <!-- Step 2: 4-Department Login Gate & 5-Digit PIN Verification -->
+        <section id="mgr-own-dept-gate" hidden aria-labelledby="mgr-own-gate-title" style="display:flex;justify-content:center;padding:16px 0;">
+          <article class="card card-teal" style="max-width:780px;width:100%;display:flex;flex-direction:column;gap:18px;">
+            <div>
+              <span class="pill pill-teal" style="margin-bottom:8px;">STEP 2 · 4 DEPARTMENT LOGINS</span>
+              <h2 id="mgr-own-gate-title" class="font-headline" style="margin:0;font-size:22px;">Select Department &amp; Enter 5-Digit Password</h2>
+              <p style="margin:6px 0 0;font-size:13px;color:var(--on-surface-variant);">
+                Click your department below and enter its 5-digit numeric password (assigned by HR Admin) to open your dashboard.
+              </p>
+            </div>
+
+            <div id="mgr-gate-dept-grid" role="radiogroup" aria-label="Select Department Login" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;"></div>
+
+            <form id="mgr-own-dept-gate-form" novalidate style="display:flex;flex-direction:column;gap:12px;padding-top:12px;border-top:1px solid var(--outline-variant);">
+              <input type="hidden" id="mgr-gate-selected-dept" value="" />
+              <label>
+                <span style="font-size:12px;font-weight:600;display:block;margin-bottom:4px;">
+                  5-Digit Numeric Password for <strong id="mgr-gate-selected-label">Engineering</strong> (Numbers 0–9)
+                </span>
+                <input id="mgr-own-gate-input" type="password" inputmode="numeric" pattern="\d{5}" minlength="5" maxlength="5" required placeholder="Enter 5 digits (e.g. 12345)" class="input font-mono tabular-nums" autocomplete="off" />
+              </label>
+              <p id="mgr-own-gate-error" hidden class="alert-error" style="margin:0;"></p>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:4px;">
+                <a href="index.html" class="btn btn-outline btn-signout">Sign Out</a>
+                <button id="mgr-own-gate-submit" type="submit" class="btn btn-teal">Open Engineering Dashboard</button>
+              </div>
+            </form>
+          </article>
+        </section>
+
+        <!-- Team KPIs -->
+        <section id="kpis" aria-label="Team Key Metrics" class="grid-3" style="align-items:center;">
+          <article class="hero-circle hero-teal">
+            <span class="hero-sub" style="font-size:12px;font-weight:600;">Pending Approvals</span>
+            <span id="mgr-pending-count" class="font-display tabular-nums" style="font-size:44px;font-weight:800;line-height:1;">0</span>
+            <span id="mgr-pending-breakdown" class="tabular-nums hero-sub" style="font-size:12px;">0 leave · 0 expense</span>
+          </article>
+
+          <article class="card card-teal" style="display:flex;flex-direction:column;justify-content:space-between;gap:16px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-size:12px;font-weight:600;color:var(--on-surface-variant);">Team Availability Today</span>
+              <span class="material-symbols-outlined" style="color:var(--secondary);" aria-hidden="true">co_present</span>
+            </div>
+            <span id="mgr-avail-count" class="font-display tabular-nums" style="font-size:36px;font-weight:800;">0 / 0</span>
+            <span id="mgr-avail-breakdown" style="font-size:12px;color:var(--on-surface-variant);">0 in office · 0 remote · 0 on leave</span>
+          </article>
+
+          <article class="card card-teal" style="display:flex;flex-direction:column;justify-content:space-between;gap:16px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-size:12px;font-weight:600;color:var(--on-surface-variant);">Approved Expenses</span>
+              <span class="material-symbols-outlined" style="color:var(--cyan-mist);" aria-hidden="true">receipt_long</span>
+            </div>
+            <span id="mgr-monthly-exp" class="font-display tabular-nums" style="font-size:36px;font-weight:800;">Rs. 0.00</span>
+            <span style="font-size:12px;color:var(--on-surface-variant);">Calculated from approved claims</span>
+          </article>
+        </section>
+
+        <!-- Key Dates & Special Event Radar (At-a-Glance Visibility) -->
+        <section id="mgr-events-radar" aria-labelledby="radar-heading" class="events-radar-shell">
+          <div class="events-radar-head">
+            <div>
+              <span class="events-radar-kicker">Key Dates Radar</span>
+              <h2 id="radar-heading" class="font-headline" style="margin:2px 0 0;font-size:18px;">Special Events &amp; Leave Conflict Watch</h2>
+              <p id="mgr-radar-summary" class="events-radar-summary">Spot upcoming department milestones and leave overlaps immediately.</p>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <a href="#special-events" class="btn btn-outline" style="padding:7px 13px;font-size:12px;white-space:nowrap;">Manage All Dates</a>
+              <button type="button" class="btn btn-teal js-open-add-event" style="padding:7px 14px;font-size:12px;white-space:nowrap;">Add Special Event</button>
+            </div>
+          </div>
+          <div id="mgr-radar-grid" class="events-radar-grid"></div>
+        </section>
+
+        <!-- One-Click Approval Queue -->
+        <section id="pending-approvals" aria-labelledby="approvals-heading">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
+            <div>
+              <h2 id="approvals-heading" class="font-headline" style="margin:0;font-size:20px;">Leave &amp; Expense Approval Queue</h2>
+              <p id="mgr-scope-subtitle" style="margin:2px 0 0;font-size:13px;color:var(--on-surface-variant);">One-click approvals, receipt inspection, and downloadable Approved / Rejected decision records.</p>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+              <button id="mgr-download-decisions-csv" type="button" class="btn btn-outline" style="padding:7px 13px;font-size:12px;">
+                <span class="material-symbols-outlined" style="font-size:16px;" aria-hidden="true">download</span>
+                <span>Download Sheet (CSV)</span>
+              </button>
+              <div class="tablist" role="tablist" aria-label="Filter Approval Queue">
+                <button type="button" role="tab" aria-selected="true" class="tab-btn tab-btn-teal js-queue-filter" data-mode="all">All Active</button>
+                <button type="button" role="tab" aria-selected="false" class="tab-btn tab-btn-teal js-queue-filter" data-mode="pending">Pending Only</button>
+                <button type="button" role="tab" aria-selected="false" class="tab-btn tab-btn-teal js-queue-filter" data-mode="approved">Approved</button>
+                <button type="button" role="tab" aria-selected="false" class="tab-btn tab-btn-teal js-queue-filter" data-mode="rejected">Rejected</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="mgr-decision-flash" hidden role="status" aria-live="polite" class="flash-banner success" style="margin-bottom:14px;"></div>
+
+          <div id="mgr-queue-grid" class="grid-3"></div>
+        </section>
+
+        <!-- Manager Personal Leave Balances, Application & Tracking (Approved by HR Admin) -->
+        <section id="mgr-my-leave" aria-labelledby="mgr-my-leave-heading">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
+            <div>
+              <h2 id="mgr-my-leave-heading" class="font-headline" style="margin:0;font-size:20px;">My Personal Leave &amp; Balances</h2>
+              <p style="margin:2px 0 0;font-size:13px;color:var(--on-surface-variant);">Submit your own Annual, Short (1.5 hrs), or Half-Day leave requests. Manager leaves are routed to HR Admin (no self-approval).</p>
+            </div>
+            <span class="pill pill-teal">HR Admin Approval Required</span>
+          </div>
+
+          <div class="grid-5" style="margin-bottom:18px;">
+            <article class="card card-teal" style="display:flex;flex-direction:column;justify-content:space-between;gap:8px;padding:16px;">
+              <span style="font-size:12px;font-weight:600;color:var(--on-surface-variant);">Annual Leave Left</span>
+              <div class="font-display tabular-nums" style="font-size:30px;font-weight:800;color:var(--secondary);">
+                <span id="mgr-my-ann-left">0</span> <small style="font-size:14px;font-weight:600;color:var(--on-surface-variant);">days</small>
+              </div>
+              <span id="mgr-my-ann-meta" class="tabular-nums" style="font-size:11px;color:var(--on-surface-variant);">0 used of 0 days</span>
+            </article>
+
+            <article class="card card-teal" style="display:flex;flex-direction:column;justify-content:space-between;gap:8px;padding:16px;">
+              <span style="font-size:12px;font-weight:600;color:var(--on-surface-variant);">Sick &amp; Recovery Left</span>
+              <div class="font-display tabular-nums" style="font-size:30px;font-weight:800;">
+                <span id="mgr-my-sick-left">0</span> <small style="font-size:14px;font-weight:600;color:var(--on-surface-variant);">days</small>
+              </div>
+              <span id="mgr-my-sick-meta" class="tabular-nums" style="font-size:11px;color:var(--on-surface-variant);">0 used of 0 days</span>
+            </article>
+
+            <article class="card card-teal" style="display:flex;flex-direction:column;justify-content:space-between;gap:8px;padding:16px;">
+              <span style="font-size:12px;font-weight:600;color:var(--on-surface-variant);">Wellness Left</span>
+              <div class="font-display tabular-nums" style="font-size:30px;font-weight:800;">
+                <span id="mgr-my-well-left">0</span> <small style="font-size:14px;font-weight:600;color:var(--on-surface-variant);">days</small>
+              </div>
+              <span id="mgr-my-well-meta" class="tabular-nums" style="font-size:11px;color:var(--on-surface-variant);">0 used of 0 days</span>
+            </article>
+
+            <article class="card card-teal" style="display:flex;flex-direction:column;justify-content:space-between;gap:8px;padding:16px;">
+              <span style="font-size:12px;font-weight:600;color:var(--on-surface-variant);">Half-Day Leave Left</span>
+              <div class="font-display tabular-nums" style="font-size:30px;font-weight:800;color:#38BDF8;">
+                <span id="mgr-my-half-left">12</span> <small style="font-size:14px;font-weight:600;color:var(--on-surface-variant);">left</small>
+              </div>
+              <span id="mgr-my-half-meta" class="tabular-nums" style="font-size:11px;color:var(--on-surface-variant);">0 used of 12 / year</span>
+            </article>
+
+            <article class="card card-teal" style="display:flex;flex-direction:column;justify-content:space-between;gap:8px;padding:16px;">
+              <span style="font-size:12px;font-weight:600;color:var(--on-surface-variant);">Short Leave Left</span>
+              <div class="font-display tabular-nums" style="font-size:30px;font-weight:800;color:var(--amber-glow);">
+                <span id="mgr-my-short-left">24</span> <small style="font-size:14px;font-weight:600;color:var(--on-surface-variant);">left</small>
+              </div>
+              <span id="mgr-my-short-meta" class="tabular-nums" style="font-size:11px;color:var(--on-surface-variant);">0 used of 24 / year</span>
+            </article>
+          </div>
+
+          <div class="grid-12" style="align-items:start;">
+            <article class="card card-teal col-7" style="display:flex;flex-direction:column;gap:14px;">
+              <div>
+                <h3 class="font-headline" style="margin:0;font-size:18px;">Apply for Manager Leave</h3>
+                <p style="margin:2px 0 0;font-size:13px;color:var(--on-surface-variant);">Choose <strong>Annual Leave</strong>, <strong>Short Leave (1.5 hrs)</strong>, or <strong>Half-Day Leave (12/Year)</strong> below.</p>
+              </div>
+
+              <div class="leave-mode-grid" role="group" aria-label="Choose Manager Leave Type">
+                <button type="button" class="leave-mode-card js-mgr-leave-mode-btn" data-leave-mode="annual" aria-pressed="false">
+                  <div class="leave-mode-top">
+                    <span class="leave-mode-title">Annual Leave</span>
+                    <span class="leave-mode-badge">Multi-Day</span>
+                  </div>
+                  <span class="leave-mode-sub">Full-day Annual, Sick &amp; Wellness leave</span>
+                </button>
+                <button type="button" class="leave-mode-card js-mgr-leave-mode-btn" data-leave-mode="short" aria-pressed="false">
+                  <div class="leave-mode-top">
+                    <span class="leave-mode-title">Short Leave</span>
+                    <span class="leave-mode-badge">1.5 hrs</span>
+                  </div>
+                  <span class="leave-mode-sub">Fixed 1.5-hr same-day pass with timestamp</span>
+                </button>
+                <button type="button" class="leave-mode-card js-mgr-leave-mode-btn" data-leave-mode="half" aria-pressed="false">
+                  <div class="leave-mode-top">
+                    <span class="leave-mode-title">Half-Day Leave</span>
+                    <span class="leave-mode-badge">12 / Year</span>
+                  </div>
+                  <span class="leave-mode-sub">Morning or Afternoon session · 12/yr</span>
+                </button>
+              </div>
+
+              <div id="mgr-leave-mode-prompt" class="leave-mode-prompt">
+                Click <strong>Annual Leave</strong>, <strong>Short Leave</strong>, or <strong>Half-Day Leave</strong> above to open its form.
+              </div>
+
+              <!-- Manager Multi-Day Leave Form -->
+              <form id="mgr-leave-form" hidden novalidate style="display:flex;flex-direction:column;gap:12px;">
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;">
+                  <label>
+                    <span style="font-size:12px;font-weight:600;display:block;margin-bottom:4px;">Leave type</span>
+                    <select id="mgr-leave-type" class="select">
+                      <option value="Annual Leave">Annual Leave</option>
+                      <option value="Sick &amp; Recovery">Sick &amp; Recovery</option>
+                      <option value="Wellness Day">Wellness Day</option>
+                    </select>
+                  </label>
+                  <label>
+                    <span style="font-size:12px;font-weight:600;display:block;margin-bottom:4px;">Start date</span>
+                    <input id="mgr-leave-start" type="date" required class="input tabular-nums" />
+                  </label>
+                  <label>
+                    <span style="font-size:12px;font-weight:600;display:block;margin-bottom:4px;">End date</span>
+                    <input id="mgr-leave-end" type="date" required class="input tabular-nums" />
+                  </label>
+                </div>
+
+                <div id="mgr-leave-calc-status" role="status" aria-live="polite" class="tabular-nums" style="padding:10px 12px;border-radius:12px;background:var(--surface-low);border:1px solid var(--outline-variant);font-size:13px;"></div>
+
+                <label>
+                  <span style="font-size:12px;font-weight:600;display:block;margin-bottom:4px;">Coverage / handoff note for HR Admin (min 8 chars)</span>
+                  <input id="mgr-leave-note" type="text" required minlength="8" placeholder="Acting team lead &amp; handover details during leave" class="input" />
+                </label>
+
+                <label>
+                  <span style="font-size:12px;font-weight:600;display:block;margin-bottom:4px;">Supporting document (optional PDF/PNG/JPG/WEBP, max 5 MB)</span>
+                  <input id="mgr-leave-doc-file" type="file" accept=".pdf,image/png,image/jpeg,image/webp" class="input" />
+                </label>
+                <p id="mgr-leave-doc-name" hidden style="margin:0;font-size:12px;color:var(--success);font-weight:600;"></p>
+
+                <div style="display:flex;justify-content:flex-end;">
+                  <button type="submit" class="btn btn-teal">Submit Leave to HR Admin</button>
+                </div>
+
+                <p id="mgr-leave-feedback" hidden role="status" aria-live="polite" style="margin:0;padding:10px 12px;border-radius:10px;background:var(--success-container);color:var(--on-success-container);border:1px solid rgba(74,222,128,0.3);font-size:13px;font-weight:600;"></p>
+              </form>
+
+              <!-- Manager Short Leave Form -->
+              <form id="mgr-short-leave-form" class="leave-quick-form" hidden novalidate>
+                <div class="leave-ts-bar">
+                  <strong style="color:var(--on-surface-strong);">Short Leave Request (1.5 hrs · Date &amp; Time)</strong>
+                  <span id="mgr-short-leave-ts-badge" class="font-mono tabular-nums" style="color:var(--secondary);font-weight:700;">Timestamp: --</span>
+                </div>
+
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;">
+                  <label>
+                    <span style="font-size:12px;font-weight:600;display:block;margin-bottom:4px;">Leave Date</span>
+                    <input id="mgr-short-leave-date" type="date" required class="input tabular-nums" />
+                  </label>
+                  <label>
+                    <span style="font-size:12px;font-weight:600;display:block;margin-bottom:4px;">Start Time</span>
+                    <input id="mgr-short-leave-start" type="time" value="09:00" required class="input tabular-nums" />
+                  </label>
+                  <label>
+                    <span style="font-size:12px;font-weight:600;display:block;margin-bottom:4px;">End Time (1.5 hrs)</span>
+                    <input id="mgr-short-leave-end" type="time" value="10:30" required class="input tabular-nums" />
+                  </label>
+                </div>
+
+                <div id="mgr-short-leave-status" role="status" aria-live="polite" class="tabular-nums" style="padding:10px 12px;border-radius:12px;background:var(--surface-low);border:1px solid var(--outline-variant);font-size:13px;"></div>
+
+                <label>
+                  <span style="font-size:12px;font-weight:600;display:block;margin-bottom:4px;">Reason / Coverage Note (min 5 chars)</span>
+                  <input id="mgr-short-leave-note" type="text" required minlength="5" placeholder="Reason for short leave &amp; backup contact" class="input" />
+                </label>
+
+                <div style="display:flex;justify-content:flex-end;">
+                  <button type="submit" class="btn btn-teal">Submit Short Leave to HR</button>
+                </div>
+
+                <p id="mgr-short-leave-feedback" hidden role="status" aria-live="polite" style="margin:0;padding:10px 12px;border-radius:10px;background:var(--success-container);color:var(--on-success-container);border:1px solid rgba(74,222,128,0.3);font-size:13px;font-weight:600;"></p>
+              </form>
+
+              <!-- Manager Half-Day Leave Form -->
+              <form id="mgr-half-leave-form" class="leave-quick-form" hidden novalidate>
+                <div class="leave-ts-bar">
+                  <strong style="color:var(--on-surface-strong);">Half-Day Leave Request (12 / Year Allowance)</strong>
+                  <span id="mgr-half-leave-ts-badge" class="font-mono tabular-nums" style="color:var(--amber-glow);font-weight:700;">Timestamp: --</span>
+                </div>
+
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;">
+                  <label>
+                    <span style="font-size:12px;font-weight:600;display:block;margin-bottom:4px;">Leave Date</span>
+                    <input id="mgr-half-leave-date" type="date" required class="input tabular-nums" />
+                  </label>
+                  <label>
+                    <span style="font-size:12px;font-weight:600;display:block;margin-bottom:4px;">Session</span>
+                    <select id="mgr-half-leave-session" class="select">
+                      <option value="First Half (Morning)">First Half (Morning)</option>
+                      <option value="Second Half (Afternoon)">Second Half (Afternoon)</option>
+                    </select>
+                  </label>
+                  <label>
+                    <span style="font-size:12px;font-weight:600;display:block;margin-bottom:4px;">From Time</span>
+                    <input id="mgr-half-leave-start" type="time" value="08:30" required class="input tabular-nums" />
+                  </label>
+                  <label>
+                    <span style="font-size:12px;font-weight:600;display:block;margin-bottom:4px;">To Time</span>
+                    <input id="mgr-half-leave-end" type="time" value="12:30" required class="input tabular-nums" />
+                  </label>
+                </div>
+
+                <div id="mgr-half-leave-status" role="status" aria-live="polite" class="tabular-nums" style="padding:10px 12px;border-radius:12px;background:var(--surface-low);border:1px solid var(--outline-variant);font-size:13px;"></div>
+
+                <label>
+                  <span style="font-size:12px;font-weight:600;display:block;margin-bottom:4px;">Reason / Coverage Note (min 5 chars)</span>
+                  <input id="mgr-half-leave-note" type="text" required minlength="5" placeholder="Reason for half-day leave &amp; backup contact" class="input" />
+                </label>
+
+                <div style="display:flex;justify-content:flex-end;">
+                  <button type="submit" class="btn btn-teal">Submit Half-Day Leave to HR</button>
+                </div>
+
+                <p id="mgr-half-leave-feedback" hidden role="status" aria-live="polite" style="margin:0;padding:10px 12px;border-radius:10px;background:var(--success-container);color:var(--on-success-container);border:1px solid rgba(74,222,128,0.3);font-size:13px;font-weight:600;"></p>
+              </form>
+            </article>
+
+            <article class="card card-teal col-5" style="display:flex;flex-direction:column;gap:12px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                <div>
+                  <h3 class="font-headline" style="margin:0;font-size:18px;">My Leave Requests</h3>
+                  <span style="font-size:12px;color:var(--on-surface-variant);">Reviewed by HR Admin · live decision status</span>
+                </div>
+                <span id="mgr-my-leave-count" class="pill pill-teal tabular-nums">0 requests</span>
+              </div>
+              <div id="mgr-my-leave-list" style="display:flex;flex-direction:column;gap:10px;"></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Special Events & Key Dates (Calendar-Leaf Event Deck) -->
+        <section id="special-events" aria-labelledby="events-heading">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
+            <div>
+              <h2 id="events-heading" class="font-headline" style="margin:0;font-size:20px;">Special Events &amp; Key Dates</h2>
+              <p style="margin:2px 0 0;font-size:13px;color:var(--on-surface-variant);">Visual schedule of key dates, live leave overlaps, and quick edit/delete controls.</p>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+              <div class="tablist" role="tablist" aria-label="Filter Special Events">
+                <button type="button" role="tab" aria-selected="true" class="tab-btn tab-btn-teal js-event-filter" data-filter="all">All Events</button>
+                <button type="button" role="tab" aria-selected="false" class="tab-btn tab-btn-teal js-event-filter" data-filter="upcoming">Upcoming</button>
+                <button type="button" role="tab" aria-selected="false" class="tab-btn tab-btn-teal js-event-filter" data-filter="conflicts">Conflicts</button>
+                <button type="button" role="tab" aria-selected="false" class="tab-btn tab-btn-teal js-event-filter" data-filter="past">Past</button>
+              </div>
+              <button id="open-add-event-btn" type="button" class="btn btn-teal js-open-add-event" style="white-space:nowrap;">
+                <span class="material-symbols-outlined" style="font-size:18px;" aria-hidden="true">add</span>
+                <span>Add Special Event</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="mgr-event-flash" hidden role="status" aria-live="polite" class="flash-banner success" style="margin-bottom:14px;"></div>
+
+          <div id="mgr-special-events-deck" class="event-deck-grid"></div>
+        </section>
+
+        <!-- Team Overview -->
+        <section id="team-overview" aria-labelledby="team-heading">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:14px;">
+            <div>
+              <h2 id="team-heading" class="font-headline" style="margin:0;font-size:20px;">Team Overview</h2>
+              <p style="margin:2px 0 0;font-size:13px;color:var(--on-surface-variant);">Click any employee's name to view their leave balances, today's claims, and summary.</p>
+            </div>
+            <div class="input-with-icon" style="width:260px;max-width:100%;">
+              <span class="material-symbols-outlined input-icon-left" style="font-size:18px;" aria-hidden="true">search</span>
+              <input id="mgr-dir-search" type="search" placeholder="Search teammate or role..." aria-label="Search team directory" class="input" />
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Team Member</th>
+                  <th scope="col">Role</th>
+                  <th scope="col">Today</th>
+                  <th scope="col">Annual Leave Left</th>
+                  <th scope="col">Half-Day Left</th>
+                  <th scope="col">Short Leave Left</th>
+                </tr>
+              </thead>
+              <tbody id="mgr-team-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Confidential HR Complaint About Employee (Last Card) -->
+        <section id="hr-complaints" aria-labelledby="mgr-complaints-heading">
+          <div class="grid-12" style="align-items:start;">
+            <article class="card card-teal col-5" style="display:flex;flex-direction:column;gap:12px;">
+              <header style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;">
+                <div>
+                  <h2 id="mgr-complaints-heading" class="font-headline" style="margin:0;font-size:20px;">Confidential HR Complaint</h2>
+                  <p style="margin:2px 0 0;font-size:13px;color:var(--on-surface-variant);">Report an employee conduct, attendance, or workplace concern directly to HR Admin.</p>
+                </div>
+                <span class="pill pill-teal" style="font-size:11px;">HR ONLY</span>
+              </header>
+
+              <div class="leave-ts-bar">
+                <strong style="color:var(--on-surface-strong);">Confidential Escalation to HR</strong>
+                <span id="mgr-complaint-ts-badge" class="font-mono tabular-nums" style="color:var(--secondary);font-weight:700;">Timestamp: --</span>
+              </div>
+
+              <form id="mgr-hr-complaint-form" novalidate style="display:flex;flex-direction:column;gap:12px;">
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                  <label>
+                    <span style="font-size:12px;font-weight:600;display:block;margin-bottom:4px;">Employee Scope</span>
+                    <select id="mgr-complaint-scope" class="select">
+                      <option value="dept">My Department Employees</option>
+                      <option value="all">All Employees</option>
+                    </select>
+                  </label>
+                  <label>
+                    <span style="font-size:12px;font-weight:600;display:block;margin-bottom:4px;">Concern Category</span>
+                    <select id="mgr-complaint-category" class="select">
+                      <option value="Workplace Conduct">Workplace Conduct</option>
+                      <option value="Performance &amp; Attendance">Performance &amp; Attendance</option>
+                      <option value="Workload &amp; Scheduling">Workload &amp; Scheduling</option>
+                      <option value="Communication Issue">Communication Issue</option>
+                      <option value="Policy &amp; Fairness">Policy &amp; Fairness</option>
+                      <option value="Other">Other</option>
+                    </select>
+                  </label>
+                </div>
+
+                <label>
+                  <span style="font-size:12px;font-weight:600;display:block;margin-bottom:4px;">Select Employee</span>
+                  <select id="mgr-complaint-target-id" required class="select"></select>
+                </label>
+
+                <label>
+                  <span style="font-size:12px;font-weight:600;display:block;margin-bottom:4px;">Complaint Details (min 10 chars)</span>
+                  <textarea id="mgr-complaint-details" rows="3" minlength="10" required placeholder="Describe the issue clearly so HR Admin can review and follow up..." class="input" style="resize:vertical;"></textarea>
+                </label>
+
+                <div style="display:flex;justify-content:flex-end;">
+                  <button type="submit" class="btn btn-teal">Send Complaint to HR</button>
+                </div>
+
+                <p id="mgr-complaint-feedback" hidden role="status" aria-live="polite" style="margin:0;padding:10px 12px;border-radius:10px;background:var(--success-container);color:var(--on-success-container);border:1px solid rgba(74,222,128,0.3);font-size:13px;font-weight:600;"></p>
+              </form>
+            </article>
+
+            <article class="card card-teal col-7" style="display:flex;flex-direction:column;gap:12px;">
+              <header style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+                <div>
+                  <h3 class="font-headline" style="margin:0;font-size:18px;">My Submitted HR Complaints &amp; Responses</h3>
+                  <p style="margin:2px 0 0;font-size:12px;color:var(--on-surface-variant);">Track HR Admin review status and confidential HR follow-up notes.</p>
+                </div>
+                <span id="mgr-complaints-count" class="pill pill-teal tabular-nums">0</span>
+              </header>
+
+              <div id="mgr-complaints-list" style="display:flex;flex-direction:column;gap:10px;"></div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Receipt Viewer Modal -->
+  <div id="receipt-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="receipt-modal-title">
+    <div class="modal-panel">
+      <header style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px;">
+        <div>
+          <h2 id="receipt-modal-title" class="font-headline" style="margin:0;font-size:18px;">Receipt Attachment</h2>
+          <span id="receipt-modal-meta" class="font-mono" style="font-size:12px;color:var(--on-surface-variant);"></span>
+        </div>
+        <button type="button" class="icon-btn js-close-modal" aria-label="Close receipt dialog">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      </header>
+      <div id="receipt-modal-body" style="min-height:120px;display:flex;justify-content:center;align-items:center;background:var(--surface-low);border:1px solid var(--outline-variant);border-radius:14px;padding:12px;"></div>
+      <footer style="display:flex;justify-content:flex-end;gap:10px;margin-top:16px;">
+        <button type="button" class="btn btn-outline js-close-modal">Close</button>
+        <a id="receipt-download-link" href="#" download class="btn btn-teal">Download Receipt</a>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Rejection Reason Modal -->
+  <div id="reject-reason-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="reject-modal-title">
+    <div class="modal-panel" style="max-width:480px;">
+      <header style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px;">
+        <div>
+          <h2 id="reject-modal-title" class="font-headline" style="margin:0;font-size:18px;">Reject Request &amp; Add Reason</h2>
+          <p id="reject-modal-summary" style="margin:4px 0 0;font-size:12px;color:var(--on-surface-variant);"></p>
+        </div>
+        <button type="button" class="icon-btn js-close-modal" aria-label="Close rejection dialog">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      </header>
+      <form id="mgr-reject-form" novalidate style="display:flex;flex-direction:column;gap:12px;">
+        <input type="hidden" id="reject-req-id" value="" />
+
+        <div id="reject-event-conflict-box" hidden style="padding:10px 12px;border-radius:12px;background:var(--warning-container);color:var(--on-warning-container);border:1px solid rgba(245,158,11,0.38);font-size:12px;display:flex;flex-direction:column;gap:8px;">
+          <div>
+            <strong style="display:block;margin-bottom:2px;">Special Event Date Conflict</strong>
+            <span id="reject-event-conflict-text"></span>
+          </div>
+          <button id="reject-use-event-reason-btn" type="button" class="btn btn-outline" style="align-self:flex-start;padding:5px 10px;font-size:11px;border-color:rgba(245,158,11,0.5);color:var(--on-warning-container);">Use Special Event Conflict Reason</button>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:6px;" aria-label="Quick rejection reasons">
+          <button type="button" class="pill pill-pending js-quick-reason" data-reason="Insufficient team coverage for requested dates." style="border:0;cursor:pointer;">Low team coverage</button>
+          <button type="button" class="pill pill-pending js-quick-reason" data-reason="Conflicts with a critical project deadline." style="border:0;cursor:pointer;">Project deadline</button>
+          <button type="button" class="pill pill-pending js-quick-reason" data-reason="Please attach a clearer itemized receipt or note." style="border:0;cursor:pointer;">Unclear receipt</button>
+        </div>
+
+        <label>
+          <span style="font-size:12px;font-weight:600;display:block;margin-bottom:4px;">Reason for rejection (min 5 characters)</span>
+          <textarea id="reject-reason-input" rows="3" required minlength="5" placeholder="Explain why this request is being rejected so the employee can see it..." class="input" style="resize:vertical;"></textarea>
+        </label>
+
+        <footer style="display:flex;justify-content:flex-end;gap:10px;margin-top:4px;">
+          <button type="button" class="btn btn-outline js-close-modal">Cancel</button>
+          <button type="submit" class="btn btn-danger">Confirm Rejection</button>
+        </footer>
+      </form>
+    </div>
+  </div>
+
+  <!-- Employee Quick-Summary Modal -->
+  <div id="emp-summary-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="emp-summary-name">
+    <div class="modal-panel" style="max-width:620px;">
+      <header style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:16px;">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <span id="emp-summary-avatar"></span>
+          <div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <h2 id="emp-summary-name" class="font-headline" style="margin:0;font-size:20px;">Employee Summary</h2>
+              <span id="emp-summary-id" class="pill pill-teal font-mono" style="font-size:11px;"></span>
+            </div>
+            <p id="emp-summary-meta" style="margin:4px 0 0;font-size:13px;color:var(--on-surface-variant);"></p>
+          </div>
+        </div>
+        <button type="button" class="icon-btn js-close-modal" aria-label="Close employee summary dialog">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <div id="emp-summary-body" style="display:flex;flex-direction:column;gap:14px;"></div>
+
+      <footer style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:18px;padding-top:14px;border-top:1px solid var(--outline-variant);">
+        <span style="font-size:12px;color:var(--on-surface-variant);">Payroll &amp; salary calculation handled externally via HR XML handover.</span>
+        <button type="button" class="btn btn-teal js-close-modal">Close</button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Department Passcode Verification Modal -->
+  <div id="mgr-dept-passcode-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="mgr-dept-passcode-title">
+    <div class="modal-panel" style="max-width:440px;">
+      <header style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px;">
+        <div>
+          <h2 id="mgr-dept-passcode-title" class="font-headline" style="margin:0;font-size:18px;">Unlock Department Access</h2>
+          <p style="margin:4px 0 0;font-size:12px;color:var(--on-surface-variant);">
+            Enter the 5-digit numeric password for <strong id="mgr-passcode-target-dept"></strong> (set by HR Admin).
+          </p>
+        </div>
+        <button type="button" class="icon-btn js-close-modal" aria-label="Close department passcode dialog">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      </header>
+      <form id="mgr-dept-passcode-form" novalidate style="display:flex;flex-direction:column;gap:12px;">
+        <label>
+          <span style="font-size:12px;font-weight:600;display:block;margin-bottom:4px;">5-Digit Department Password (Numbers 0–9)</span>
+          <input id="mgr-dept-passcode-input" type="password" inputmode="numeric" pattern="\d{5}" required minlength="5" maxlength="5" placeholder="Enter 5 digits (e.g. 12345)" class="input font-mono tabular-nums" autocomplete="off" />
+        </label>
+        <p id="mgr-dept-passcode-error" hidden class="alert-error" style="margin:0;"></p>
+        <footer style="display:flex;justify-content:flex-end;gap:10px;">
+          <button type="button" class="btn btn-outline js-close-modal">Cancel</button>
+          <button type="submit" class="btn btn-teal">Unlock Department</button>
+        </footer>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add / Update Special Event Modal -->
+  <div id="special-event-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="special-event-modal-title">
+    <div class="modal-panel" style="max-width:500px;">
+      <header style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px;">
+        <div>
+          <h2 id="special-event-modal-title" class="font-headline" style="margin:0;font-size:18px;">Add Special Event</h2>
+          <p style="margin:4px 0 0;font-size:12px;color:var(--on-surface-variant);">Managers see overlapping special event warnings before approving leave requests.</p>
+        </div>
+        <button type="button" class="icon-btn js-close-modal" aria-label="Close special event dialog">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      </header>
+      <form id="special-event-form" novalidate style="display:flex;flex-direction:column;gap:12px;">
+        <input type="hidden" id="special-event-id" value="" />
+        <label>
+          <span style="font-size:12px;font-weight:600;display:block;margin-bottom:4px;">Event Name</span>
+          <input id="special-event-title" type="text" required minlength="3" maxlength="120" placeholder="e.g. Q4 Release Freeze or Client Audit" class="input" />
+        </label>
+        <label>
+          <span style="font-size:12px;font-weight:600;display:block;margin-bottom:4px;">Department Scope</span>
+          <select id="special-event-dept" class="select">
+            <option value="All Departments">All Departments (Company-wide)</option>
+            <option value="Engineering">Engineering</option>
+            <option value="Product Design">Product Design</option>
+            <option value="Growth & Sales">Growth &amp; Sales</option>
+            <option value="People & Ops">People &amp; Ops</option>
+          </select>
+        </label>
+        <div class="grid-2">
+          <label>
+            <span style="font-size:12px;font-weight:600;display:block;margin-bottom:4px;">Start Date</span>
+            <input id="special-event-start" type="date" required class="input" />
+          </label>
+          <label>
+            <span style="font-size:12px;font-weight:600;display:block;margin-bottom:4px;">End Date</span>
+            <input id="special-event-end" type="date" required class="input" />
+          </label>
+        </div>
+        <label>
+          <span style="font-size:12px;font-weight:600;display:block;margin-bottom:4px;">Notes / Details</span>
+          <textarea id="special-event-notes" rows="2" maxlength="300" placeholder="Why attendance is important on these dates..." class="input" style="resize:vertical;"></textarea>
+        </label>
+        <p id="special-event-error" hidden class="alert-error" style="margin:0;"></p>
+        <footer style="display:flex;justify-content:flex-end;gap:10px;margin-top:4px;">
+          <button type="button" class="btn btn-outline js-close-modal">Cancel</button>
+          <button id="special-event-submit-btn" type="submit" class="btn btn-teal">Save Special Event</button>
+        </footer>
+      </form>
+    </div>
+  </div>
+</body>
+</html>
